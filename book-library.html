@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Folio Room — One Shelf for Every Curious Mind</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&display=swap" rel="stylesheet">
 
 <style>
 /* latin-ext */
@@ -293,7 +296,7 @@ body.rec #cur{display:block}body.rec,body.rec *{cursor:none!important}
 #aboutWrap{position:relative;z-index:1;max-width:780px}
 #aboutTitle{font-size:clamp(48px,9vw,112px);font-weight:700;letter-spacing:-.04em;line-height:1;margin-bottom:28px;will-change:transform,opacity,filter;transform-origin:center center;opacity:0;transform:perspective(1000px) translate3d(120vw,-40px,-420px) rotateY(-58deg) rotateZ(-14deg) skewX(-18deg) scale(.55)}
 #aboutSub{font-size:clamp(22px,3vw,34px);font-weight:500;letter-spacing:-.02em;color:var(--ink);line-height:1.45;max-width:44ch;margin:0 auto 44px;opacity:1;transform:none}
-#aboutSub .ch{opacity:.15;will-change:opacity}
+#aboutSub .ch,#clientsSub .ch{opacity:.15;will-change:opacity}
 #aboutCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;width:100%;max-width:780px;will-change:transform,opacity;opacity:0;transform:translateY(40px)}
 .aCard{background:var(--chip);border:1px solid var(--line);border-radius:18px;padding:24px 20px;text-align:left}
 .aCard b{display:block;font-size:28px;letter-spacing:-.03em;margin-bottom:6px;color:var(--ink)}
@@ -320,6 +323,28 @@ body.rec #cur{display:block}body.rec,body.rec *{cursor:none!important}
 .cCard:hover span{color:var(--paper)}
 .ringWrap.r1 .cCard{transform:rotateY(calc(var(--i) * 60deg)) translateZ(340px)}
 .ringWrap.r2 .cCard{transform:rotateY(calc(var(--i) * 72deg)) translateZ(310px)}
+@media (min-width:761px){
+  #clients{align-items:center;text-align:center}
+  #clientsWrap{align-items:center}
+  #clientsTitle{transform-origin:center center}
+  #clientsSub{margin:0 auto 40px}
+}
+#services{position:relative;z-index:56;min-height:100vh;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;text-align:center;overflow:hidden}
+#servicesWrap{position:relative;z-index:1;width:100%;max-width:none;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#servicesHead{font-size:clamp(44px,8vw,112px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:0;padding:8vh 6vw 2vh;color:var(--paper);text-align:center}
+#servicesTitle{position:relative;width:100%;height:calc(100vh - clamp(120px,18vw,200px));min-height:380px;margin:0;background:transparent;color:var(--paper);overflow:hidden;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:pointer;text-align:left;font-family:'Inter Tight',Inter,system-ui,sans-serif;font-weight:700;line-height:1;letter-spacing:-.04em}
+#servicesTitle .svList{position:absolute;inset:0;display:block;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 82%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0%,#000 18%,#000 82%,transparent 100%)}
+#servicesTitle .svItem{position:absolute;top:50%;left:19%;display:block;font-size:clamp(38px,7.4vw,96px);line-height:.94;letter-spacing:-.045em;white-space:nowrap;cursor:pointer;color:var(--paper);opacity:0;transform:translate3d(0,-50%,0) rotate(-8deg);transform-origin:0 50%;will-change:transform,filter,opacity;backface-visibility:hidden}
+#servicesTitle .svArrow{position:absolute;left:11%;top:50%;display:block;width:clamp(36px,4.4vw,58px);transform:translateY(-50%);pointer-events:none}
+#servicesTitle .svArrow span{display:block;animation:svNudge 2.6s ease-in-out infinite}
+#servicesTitle .svArrow svg{display:block;width:100%;height:auto}
+@keyframes svNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(9px)}}
+@media (max-width:760px){
+  #services{padding:0}
+  #servicesTitle{height:calc(100vh - clamp(120px,18vw,200px));min-height:320px}
+  #servicesTitle .svItem{left:74px;font-size:clamp(38px,12vw,54px)}
+  #servicesTitle .svArrow{left:20px;width:38px}
+}
 #welcome{position:fixed;inset:0;z-index:9999;background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center;transition:opacity .5s var(--out),visibility .5s}
 #welcome.hide{opacity:0;visibility:hidden;pointer-events:none}
 #wText{font-size:clamp(34px,7vw,76px);font-weight:700;letter-spacing:-.02em;text-align:center;padding:0 24px;opacity:1;transform:translateY(0);transition:opacity .18s ease,transform .18s ease}
@@ -695,6 +720,24 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
     </div>
   </div>
 </section>
+<section id="services" aria-labelledby="servicesHead">
+  <div id="servicesWrap">
+    <h2 id="servicesHead">Our Services</h2>
+    <div id="servicesTitle" role="img" aria-label="Our Services: Brand, Print, Digital, Signage, Motion, Social">
+      <span class="svList" aria-hidden="true">
+        <span class="svItem">Brand</span>
+        <span class="svItem">Print</span>
+        <span class="svItem">Digital</span>
+        <span class="svItem">Signage</span>
+        <span class="svItem">Motion</span>
+        <span class="svItem">Social</span>
+      </span>
+      <span class="svArrow" aria-hidden="true"><span>
+        <svg viewBox="0 0 58 28" aria-hidden="true"><path d="M3 14h50M41 5l12 9-12 9" fill="none" stroke="#f4f1ea" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span></span>
+    </div>
+  </div>
+</section>
 <script>
 (function(){
   const t=document.getElementById("aboutTitle"),
@@ -706,7 +749,58 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
         chips=document.getElementById("chips"),
         hero=document.getElementById("hero"),
         clSec=document.getElementById("clients"),
-        clT=document.getElementById("clientsTitle");
+        clT=document.getElementById("clientsTitle"),
+        clS=document.getElementById("clientsSub"),
+        svSec=document.getElementById("services"),
+        svT=document.getElementById("servicesTitle");
+  const svItems=svT?[...svT.querySelectorAll(".svItem")]:[];
+  let svPhase=0,svPrevY=window.scrollY||0,svLastT=0,svVel=0,svDrag=null,svPY=0,svPX=0,svMoved=0,svFocus=0;
+  if(svT&&svItems.length){
+    const svOpen=()=>{const w=window.open("about:blank","_blank");if(w){try{w.opener=null;const it=svItems[svFocus];if(it)w.document.title=it.textContent;}catch(err){}}};
+    svT.addEventListener("pointerenter",e=>{svPY=e.clientY;svPX=e.clientX;});
+    svT.addEventListener("pointerdown",e=>{
+      if(e.pointerType==="mouse"&&e.button!==0)return;
+      svDrag=e.pointerId;svPY=e.clientY;svPX=e.clientX;svMoved=0;svVel=0;
+      try{svT.setPointerCapture(e.pointerId);}catch(err){}
+    });
+    svT.addEventListener("pointermove",e=>{
+      if(svDrag!==null){
+        if(e.pointerId!==svDrag)return;
+      } else if(e.pointerType!=="mouse"){
+        return;
+      }
+      if(!svPY&&!svPX){svPY=e.clientY;svPX=e.clientX;return;}
+      const touch=e.pointerType!=="mouse";
+      const dx=e.clientX-svPX,dy=e.clientY-svPY;
+      svPY=e.clientY;svPX=e.clientX;
+      if(svDrag!==null)svMoved+=Math.hypot(dx,dy);
+      const d=touch?dx:dy;
+      if(!d)return;
+      svPhase-=d*0.9;
+      svVel=Math.max(-14,Math.min(14,-d*0.12));
+    });
+    const svEnd=e=>{if(svDrag!==null&&e.pointerId===svDrag)svDrag=null;};
+    svT.addEventListener("pointerup",svEnd);
+    svT.addEventListener("pointercancel",svEnd);
+    svT.addEventListener("pointerleave",()=>{if(svDrag===null){svPY=0;svPX=0;svVel=0;}});
+    svT.addEventListener("click",e=>{
+      if(svMoved>8){svMoved=0;return;}
+      svMoved=0;
+      svOpen();
+    });
+  }
+  const clChars=[];
+  if(clS){
+    const raw=clS.textContent;
+    clS.textContent="";
+    for(const ch of raw){
+      const sp=document.createElement("span");
+      sp.className="ch";
+      sp.textContent=ch;
+      clS.appendChild(sp);
+      clChars.push(sp);
+    }
+  }
   const chars=[];
   if(s){
     const raw=s.textContent;
@@ -778,8 +872,52 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
       clT.style.opacity=clamp(cp*1.3).toFixed(3);
       clT.style.filter=`blur(${(cinv*8).toFixed(1)}px)`;
       clT.style.transform=`perspective(1000px) translate3d(${(-cinv*120).toFixed(2)}vw,${(-cinv*40).toFixed(1)}px,${(-cinv*420).toFixed(1)}px) rotateY(${(cinv*58).toFixed(1)}deg) rotateZ(${(cinv*14).toFixed(1)}deg) skewX(${(cinv*18).toFixed(1)}deg) scale(${(0.55+0.45*ce).toFixed(3)})`;
+      const cp2=clamp((cp-0.25)/0.72);
+      const clLen=clChars.length||1;
+      const clSweep=cp2*(clLen+6);
+      for(let i=0;i<clLen;i++){
+        const o=0.15+0.85*clamp((clSweep-i)/6);
+        clChars[i].style.opacity=o.toFixed(3);
+      }
     }
   }
+  function svTick(ts){
+    if(svT&&svItems.length){
+      const r=svT.getBoundingClientRect(),vh=window.innerHeight||document.documentElement.clientHeight;
+      if(r.bottom>-120&&r.top<vh+120){
+        const fs=parseFloat(getComputedStyle(svItems[0]).fontSize)||48;
+        const step=fs*1.38,total=step*svItems.length,H=r.height,half=H/2;
+        const dt=svLastT?Math.min(.05,(ts-svLastT)/1000):0;
+        svLastT=ts;
+        const sy=window.scrollY||window.pageYOffset||0;
+        const dsy=sy-svPrevY;svPrevY=sy;
+        const push=Math.abs(dsy)>400?0:dsy;
+        if(svDrag===null){
+          svPhase+=svVel;
+          svVel*=Math.pow(.86,Math.min(2,dt*60));
+          if(Math.abs(svVel)<.05)svVel=0;
+        }
+        svPhase=(svPhase+dt*step*0.2+push*0.3)%total;
+        if(svPhase<0)svPhase+=total;
+        const bmax=Math.max(8,H*0.048);
+        let svBest=1e9;
+        for(let i=0;i<svItems.length;i++){
+          let p=(i*step-svPhase)%total;if(p<0)p+=total;
+          const dy=p-half;
+          if(Math.abs(dy)<svBest){svBest=Math.abs(dy);svFocus=i;}
+          const dn=Math.min(1,Math.abs(dy)/half);
+          const f=Math.pow(dn,1.15);
+          const bl=Math.min(bmax,bmax*Math.pow(dn,1.85));
+          svItems[i].style.transform=`translate3d(0,calc(-50% + ${dy.toFixed(1)}px),0) rotate(-8deg)`;
+          svItems[i].style.color=`rgb(${Math.round(244-128*f)},${Math.round(241-128*f)},${Math.round(234-128*f)})`;
+          svItems[i].style.filter=`blur(${bl.toFixed(2)}px)`;
+          svItems[i].style.opacity=clamp((1-dn)/0.14).toFixed(3);
+        }
+      } else {svLastT=0;svPrevY=window.scrollY||0;}
+    }
+    requestAnimationFrame(svTick);
+  }
+  requestAnimationFrame(svTick);
   window.addEventListener("scroll",update,{passive:true});
   window.addEventListener("resize",update,{passive:true});
   update();
