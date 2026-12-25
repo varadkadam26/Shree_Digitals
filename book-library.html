@@ -230,6 +230,16 @@ h1 .ln:nth-child(2) span{animation-delay:.12s}
 #shelfList i{width:42px;height:56px;border-radius:2px;background-size:cover;box-shadow:0 3px 8px rgba(0,0,0,.18);cursor:pointer;transition:transform .3s var(--spring)}
 #shelfList i:hover{transform:translateY(-3px) rotate(-3deg)}
 #shelfDrop .e{font-size:13px;color:var(--mute);padding:4px}
+#menuBtn{position:fixed;right:24px;top:24px;z-index:65;width:44px;height:44px;border-radius:50%;background:rgba(251,250,246,.86);backdrop-filter:blur(8px);box-shadow:0 8px 24px -14px rgba(60,45,25,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;opacity:0;animation:fade .8s .3s forwards;transition:transform .4s var(--spring),background .3s}
+#menuBtn:hover{transform:scale(1.08)}
+#menuBtn span{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .4s var(--out),opacity .3s}
+#menuBtn.on span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#menuBtn.on span:nth-child(2){opacity:0}
+#menuBtn.on span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+#menuDrop{position:fixed;right:24px;top:78px;z-index:66;width:220px;border-radius:18px;background:rgba(251,250,246,.97);box-shadow:0 22px 50px -18px rgba(50,38,20,.35);padding:10px;opacity:0;transform:translateY(-8px) scale(.97);transform-origin:100% 0;pointer-events:none;transition:all .3s var(--out)}
+#menuDrop.on{opacity:1;transform:none;pointer-events:auto}
+#menuDrop a{display:block;padding:11px 14px;border-radius:12px;font-size:14.5px;font-weight:500;color:var(--ink);text-decoration:none;transition:background .25s,transform .3s var(--spring)}
+#menuDrop a:hover{background:rgba(20,20,20,.06);transform:translateX(4px)}
 
 /* ---------- focus panel ---------- */
 #panel{position:fixed;left:57%;top:50%;z-index:70;width:min(36vw,440px);transform:translateY(-50%);pointer-events:none}
@@ -284,6 +294,8 @@ body.rec #cur{display:block}body.rec,body.rec *{cursor:none!important}
   #top{padding-top:18px}#logo{font-size:21px}#search{margin-top:14px}
   #shelfBtn{right:14px;top:16px;padding:0 6px 0 12px;height:34px}#shelfBtn .t{display:none}
   #shelfDrop{right:14px;top:58px}
+  #menuBtn{right:14px;top:16px;width:40px;height:40px}
+  #menuDrop{right:14px;top:64px}
   h1{font-size:10.2vw}
   #sub{margin:14px auto 18px;font-size:14px;max-width:30ch}
   #chips{gap:6px}.chip{height:30px;padding:0 11px;font-size:12.5px}
@@ -353,6 +365,78 @@ body.rec #cur{display:block}body.rec,body.rec *{cursor:none!important}
   #servicesTitle .svItem{left:74px;font-size:clamp(38px,12vw,54px)}
   #servicesTitle .svArrow{left:20px;width:38px}
 }
+#gallery{position:relative;z-index:57;min-height:100vh;background:var(--paper);color:var(--ink);border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12vh 24px;text-align:center}
+#galleryWrap{position:relative;z-index:1;width:100%;max-width:780px}
+#galleryTitle{font-size:clamp(48px,9vw,112px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin:0 0 24px;padding:0 0 .06em;overflow:visible;perspective:700px}
+#galleryTitle .gch{display:inline-block;opacity:0;transform:translateY(90%) rotate(18deg) scale(.6);transform-origin:50% 55%;will-change:transform,opacity,filter;backface-visibility:visible}
+#gallerySub{font-size:clamp(18px,2.4vw,28px);font-weight:500;letter-spacing:-.02em;color:var(--mute);line-height:1.45;max-width:44ch;margin:0 auto}
+@media (max-width:760px){
+  #gallery{padding:10vh 18px}
+}
+#work{position:relative;z-index:58;min-height:100vh;background:var(--paper);color:var(--ink);border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12vh 0;text-align:center;overflow:hidden;perspective:1200px}
+#workWrap{position:relative;z-index:1;width:100%;max-width:780px;padding:0 24px}
+#workTitle{font-size:clamp(48px,9vw,112px);font-weight:700;letter-spacing:-.04em;line-height:1.1;margin:0 0 20px;display:block;perspective:900px}
+#workTitle .wch{display:inline-block;opacity:0;transform:rotateX(-100deg) translateY(35%) scaleY(.25);transform-origin:50% 100%;will-change:transform,opacity,filter;backface-visibility:hidden}
+#workSub{font-size:clamp(18px,2.4vw,28px);font-weight:500;letter-spacing:-.02em;color:var(--mute);line-height:1.45;max-width:44ch;margin:0 auto 5vh}
+#workStrip{position:relative;width:100%;overflow:hidden;padding:3vh 0;perspective:1100px;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%)}
+#workTrack{display:flex;width:max-content;will-change:transform;transform-style:preserve-3d}
+.wCard{position:relative;flex:none;width:clamp(260px,32vw,440px);margin:0 26px 0 0;border-radius:18px;overflow:hidden;background:var(--chip);border:1px solid var(--line);box-shadow:none;transform-style:preserve-3d;will-change:transform}
+.wCard img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;transition:transform .6s var(--out),filter .6s}
+.wCard:hover img{transform:scale(1.08);filter:saturate(1.15)}
+.wCard figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:14px 16px;font-size:13.5px;font-weight:500;color:var(--ink);text-align:left}
+.wCard figcaption em{font-style:normal;color:var(--mute);font-size:12px;letter-spacing:.02em;white-space:nowrap}
+@media (max-width:760px){
+  #work{padding:10vh 0}
+  #workWrap{padding:0 18px}
+  .wCard{width:78vw;margin-right:16px}
+}
+#contact{position:relative;z-index:59;overflow:hidden;background:var(--ink);color:var(--paper);border-top:1px solid rgba(244,241,234,.12);padding:12vh 0 0}
+#contactMark{position:absolute;left:0;top:4vh;z-index:0;white-space:nowrap;font-size:clamp(100px,20vw,280px);font-weight:700;letter-spacing:-.05em;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(244,241,234,.13);pointer-events:none;will-change:transform}
+#contactWrap{position:relative;z-index:2;width:100%;max-width:1120px;margin:0 auto;padding:0 24px;text-align:left}
+#contactTitle{font-size:clamp(48px,9vw,112px);font-weight:700;letter-spacing:-.04em;line-height:1.08;margin:0 0 22px;overflow:hidden;padding-bottom:.08em}
+#contactTitle .cch{display:inline-block;opacity:0;transform:translateY(110%) rotate(10deg);transform-origin:0 100%;will-change:transform,opacity}
+#contactSub{font-size:clamp(18px,2.2vw,26px);font-weight:500;letter-spacing:-.02em;color:#b9b4a8;line-height:1.45;max-width:46ch;margin:0 0 5vh;opacity:0;transform:translateY(22px);transition:opacity .7s var(--out),transform .7s var(--out)}
+#contactSub.in{opacity:1;transform:none}
+#contactCards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 2vh}
+.cCard{position:relative;display:block;padding:22px 24px;border:1px solid rgba(244,241,234,.16);border-radius:20px;color:var(--paper);text-decoration:none;overflow:hidden;isolation:isolate;transition:border-color .4s var(--out),transform .4s var(--out)}
+.cCard::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--paper);transform:translateY(101%);transition:transform .5s var(--out)}
+.cCard:hover{border-color:var(--paper);transform:translateY(-4px)}
+.cCard:hover::before{transform:translateY(0)}
+.cCard small{display:block;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#8f8a80;margin:0 0 10px;transition:color .3s}
+.cCard b{display:block;font-size:clamp(16px,1.7vw,22px);font-weight:600;letter-spacing:-.02em;transition:color .3s}
+.cCard:hover small{color:var(--mute)}
+.cCard:hover b{color:var(--ink)}
+#footerCard{position:relative;z-index:2;width:100%;max-width:1120px;margin:8vh auto 0;background:var(--paper);color:var(--ink);border-radius:36px 36px 0 0;padding:clamp(28px,4vw,54px) clamp(22px,4vw,54px) 26px;box-shadow:0 -30px 80px -40px rgba(0,0,0,.6)}
+.fGrid{display:grid;grid-template-columns:1.1fr 1fr 1.2fr 1fr;gap:28px 36px;align-items:start}
+.fCol h4{font-size:14px;font-weight:600;letter-spacing:.01em;margin:0 0 16px;color:var(--ink)}
+.fCol a{position:relative;display:table;font-size:14px;line-height:1.4;color:var(--mute);text-decoration:none;padding:3px 0;margin:0 0 4px;transition:color .3s}
+.fCol a::after{content:"";position:absolute;left:0;bottom:2px;width:100%;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;transition:transform .4s var(--out)}
+.fCol a:hover{color:var(--ink)}
+.fCol a:hover::after{transform:scaleX(1)}
+.footReveal .fCol{opacity:0;transform:translateY(26px)}
+.footReveal.in .fCol{opacity:1;transform:none;transition:opacity .7s var(--out),transform .7s var(--out);transition-delay:calc(var(--i,0)*70ms)}
+.footReveal .fCol:nth-child(2){--i:1}
+.footReveal .fCol:nth-child(3){--i:2}
+.footReveal .fCol:nth-child(4){--i:3}
+.fBar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+.fLogo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;font-size:18px}
+.fLogo i{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);font-style:normal;font-size:17px;font-weight:700}
+.fTop{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--chip);color:var(--ink);transition:background .35s var(--out),color .35s var(--out),transform .5s var(--spring),border-color .35s}
+.fTop svg{width:16px;height:16px;transition:transform .45s var(--spring)}
+.fTop:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);transform:translateY(-5px)}
+.fTop:hover svg{animation:fUp 1s ease infinite}
+@keyframes fUp{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+.fCopy{font-size:12.5px;color:var(--mute);text-align:right}
+@media (max-width:880px){.fGrid{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){
+  #contact{padding:10vh 0 0}
+  #contactWrap{padding:0 18px}
+  #contactCards{grid-template-columns:1fr}
+  #contactMark{font-size:120px;top:2vh}
+  #footerCard{border-radius:26px 26px 0 0;padding:26px 18px 22px;margin-top:6vh}
+  .fBar{grid-template-columns:1fr auto;row-gap:16px}
+  .fCopy{grid-column:1/-1;text-align:left}
+}
 #welcome{position:fixed;inset:0;z-index:9999;background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center;transition:opacity .5s var(--out),visibility .5s}
 #welcome.hide{opacity:0;visibility:hidden;pointer-events:none}
 #wText{font-size:clamp(34px,7vw,76px);font-weight:700;letter-spacing:-.02em;text-align:center;padding:0 24px;opacity:1;transform:translateY(0);transition:opacity .18s ease,transform .18s ease}
@@ -408,8 +492,16 @@ body.rec #cur{display:block}body.rec,body.rec *{cursor:none!important}
   </div>
 </div>
 <div id="meta"><b>2,400</b> books · <b>186</b> curators<br>Updated every Friday</div>
-<button id="shelfBtn"><span class="t">My Shelf</span><span class="n" id="shelfN">0</span></button>
-<div id="shelfDrop"><h4>Saved to your shelf</h4><div id="shelfList"></div></div>
+<button id="menuBtn" type="button" aria-label="Menu" aria-controls="menuDrop" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav id="menuDrop" aria-label="Main menu">
+  <a href="#" data-top>Home</a>
+  <a href="#about">About Us</a>
+  <a href="#clients">Clients</a>
+  <a href="#services">Services</a>
+  <a href="#gallery">Design Gallery</a>
+  <a href="#work">Past Work</a>
+  <a href="#contact">Contact Us</a>
+</nav>
 
 <div id="hero">
   <h1><span class="ln"><span>Shree <span id="mini" title="Shuffle the shelf"><span id="miniIn"><span class="mf a"></span><span class="mf b"></span></span></span> Digitals</span></span></h1>
@@ -636,20 +728,22 @@ $('#pRead').onclick=()=>{if(!focusB)return;focusB.openT=focusB.openT>.5?.28:.92;
 /* ---------- my shelf ---------- */
 const shelf=new Set();
 function syncSave(){const on=focusB&&shelf.has(focusB.i);$('#pSave').textContent=on?'On your shelf ✓':'Add to shelf';$('#pSave').classList.toggle('saved',!!on)}
-function renderShelf(){$('#shelfN').textContent=shelf.size;$('#shelfList').innerHTML=shelf.size?[...shelf].map(i=>`<i data-i="${i}" title="${BYI[i].t}" style="background-image:url('${IMG(BYI[i].id,200)}');background-color:${BYI[i].bg}"></i>`).join(''):'<div class="e">Nothing here yet — open a book and add it.</div>';
+function renderShelf(){if(!$('#shelfList'))return;$('#shelfN').textContent=shelf.size;$('#shelfList').innerHTML=shelf.size?[...shelf].map(i=>`<i data-i="${i}" title="${BYI[i].t}" style="background-image:url('${IMG(BYI[i].id,200)}');background-color:${BYI[i].bg}"></i>`).join(''):'<div class="e">Nothing here yet — open a book and add it.</div>';
   $$('#shelfList i').forEach(x=>x.onclick=()=>{$('#shelfDrop').classList.remove('on');openBook(BYI[+x.dataset.i])})}
 renderShelf();
 $('#pSave').onclick=()=>{const b=focusB;if(!b)return;
   if(shelf.has(b.i)){shelf.delete(b.i);renderShelf();syncSave();toast('Removed from your shelf');return}
   shelf.add(b.i);syncSave();
-  const r=b.front.getBoundingClientRect(),to=$('#shelfBtn .n').getBoundingClientRect();
+  const r=b.front.getBoundingClientRect(),to={left:innerWidth-48,top:40,width:24,height:24};
   const f=document.createElement('div');f.className='fly';f.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;background-image:url('${IMG(b.id,300)}');background-color:${b.bg}`;
   document.body.appendChild(f);
   f.animate([{transform:'none',opacity:1},{transform:`translate(${(to.left-r.left)*.55}px,${(to.top-r.top)*.4-80}px) scale(.45) rotate(-14deg)`,opacity:1,offset:.55},{transform:`translate(${to.left-r.left+to.width/2-r.width*.04}px,${to.top-r.top}px) scale(.08) rotate(20deg)`,opacity:.4}],
-    {duration:900,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});setTimeout(()=>{f.remove();renderShelf();const s=$('#shelfBtn');s.classList.add('bump');setTimeout(()=>s.classList.remove('bump'),380);toast(`“${b.t}” added to your shelf`)},900);
+    {duration:900,easing:'cubic-bezier(.5,0,.2,1)',fill:'forwards'});setTimeout(()=>{f.remove();renderShelf();toast(`“${b.t}” added to your shelf`)},900);
 };
-$('#shelfBtn').onclick=e=>{e.stopPropagation();$('#shelfDrop').classList.toggle('on')};
-addEventListener('pointerdown',e=>{if(!e.target.closest('#shelfDrop,#shelfBtn'))$('#shelfDrop').classList.remove('on');if(!e.target.closest('#search'))$('#res').classList.remove('on')});
+const mBtn=$('#menuBtn'),mDrop=$('#menuDrop');
+mBtn.onclick=e=>{e.stopPropagation();const on=mDrop.classList.toggle('on');mBtn.classList.toggle('on',on);mBtn.setAttribute('aria-expanded',on)};
+$$('#menuDrop a').forEach(a=>a.addEventListener('click',()=>{mDrop.classList.remove('on');mBtn.classList.remove('on');mBtn.setAttribute('aria-expanded','false')}));
+addEventListener('pointerdown',e=>{if(!e.target.closest('#menuDrop,#menuBtn')){mDrop.classList.remove('on');mBtn.classList.remove('on');mBtn.setAttribute('aria-expanded','false')}if(!e.target.closest('#search'))$('#res').classList.remove('on')});
 
 /* ---------- search ---------- */
 const q=$('#q');let sel=0;
@@ -746,6 +840,53 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
     </div>
   </div>
 </section>
+<section id="gallery" aria-labelledby="galleryTitle">
+  <div id="galleryWrap">
+    <h2 id="galleryTitle">Design Gallery</h2>
+    <p id="gallerySub">Explore selected design work and creative references from the Shree Digitals collection.</p>
+  </div>
+</section>
+<section id="work" aria-labelledby="workTitle">
+  <div id="workWrap">
+    <h2 id="workTitle">Past Work</h2>
+    <p id="workSub">Billboards, hoardings and outdoor campaigns crafted for brands across India.</p>
+  </div>
+  <div id="workStrip" aria-label="Past billboard work">
+    <div id="workTrack">
+      <figure class="wCard"><img src="work/billboard-1.jpg" alt="Highway hoarding at dusk"><figcaption>Highway Hoarding<em>Pune</em></figcaption></figure>
+      <figure class="wCard"><img src="work/billboard-2.jpg" alt="Rooftop billboard at night"><figcaption>Rooftop Night Campaign<em>Mumbai</em></figcaption></figure>
+      <figure class="wCard"><img src="work/billboard-3.jpg" alt="Unipole billboard by the road"><figcaption>Unipole Showcase<em>Nashik</em></figcaption></figure>
+      <figure class="wCard"><img src="work/billboard-1.jpg" alt="Junction hoarding"><figcaption>Junction LED Wall<em>Surat</em></figcaption></figure>
+      <figure class="wCard"><img src="work/billboard-2.jpg" alt="City facade wrap"><figcaption>Mall Facade Wrap<em>Ahmedabad</em></figcaption></figure>
+      <figure class="wCard"><img src="work/billboard-3.jpg" alt="Toll plaza board"><figcaption>Toll Plaza Board<em>Nagpur</em></figcaption></figure>
+    </div>
+  </div>
+</section>
+<section id="contact" aria-labelledby="contactTitle">
+  <div id="contactMark" aria-hidden="true">Shree Digitals</div>
+  <div id="contactWrap">
+    <h2 id="contactTitle">Contact Us</h2>
+    <p id="contactSub">Tell us about your brand. We will reply with a simple plan and a clear price.</p>
+    <div id="contactCards">
+      <a class="cCard" href="mailto:hello@shreedigitals.in"><small>Email</small><b>hello@shreedigitals.in</b></a>
+      <a class="cCard" href="tel:+919876543210"><small>Call</small><b>+91 98765 43210</b></a>
+      <a class="cCard" href="https://maps.google.com/?q=Pune" target="_blank" rel="noopener"><small>Studio</small><b>Pune, Maharashtra</b></a>
+    </div>
+  </div>
+  <footer id="footerCard" aria-label="Site footer">
+    <div class="fGrid footReveal" id="footGrid">
+      <div class="fCol"><h4>Site Map</h4><a href="#" data-top>Home</a><a href="#about">About Us</a><a href="#clients">Clients</a><a href="#services">Services</a><a href="#gallery">Design Gallery</a><a href="#work">Past Work</a></div>
+      <div class="fCol"><h4>Services</h4><a href="#services">Brand</a><a href="#services">Print</a><a href="#services">Digital</a><a href="#services">Signage</a><a href="#services">Motion</a><a href="#services">Social</a></div>
+      <div class="fCol"><h4>Reach Us</h4><a href="mailto:hello@shreedigitals.in">hello@shreedigitals.in</a><a href="tel:+919876543210">+91 98765 43210</a><a href="https://wa.me/919876543210" target="_blank" rel="noopener">WhatsApp</a><a href="https://maps.google.com/?q=Pune" target="_blank" rel="noopener">Pune, Maharashtra</a></div>
+      <div class="fCol"><h4>Follow</h4><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a><a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a></div>
+    </div>
+    <div class="fBar">
+      <div class="fLogo"><i>S</i>Shree Digitals</div>
+      <button class="fTop" id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></button>
+      <div class="fCopy">Copyright 2026 Shree Digitals. All Rights Reserved.</div>
+    </div>
+  </footer>
+</section>
 <script>
 (function(){
   const t=document.getElementById("aboutTitle"),
@@ -760,9 +901,17 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
         clT=document.getElementById("clientsTitle"),
         clS=document.getElementById("clientsSub"),
         svSec=document.getElementById("services"),
-        svT=document.getElementById("servicesTitle");
+        svT=document.getElementById("servicesTitle"),
+        gSec=document.getElementById("gallery"),
+        gT=document.getElementById("galleryTitle"),
+        wSec=document.getElementById("work"),
+        wT=document.getElementById("workTitle"),
+        wTrack=document.getElementById("workTrack");
   const svItems=svT?[...svT.querySelectorAll(".svItem")]:[];
   let svPhase=0,svPrevY=window.scrollY||0,svLastT=0,svVel=0,svDrag=null,svPY=0,svPX=0,svMoved=0,svFocus=0;
+  let wkX=0,wkPrevY=window.scrollY||0,wkLastT=0;
+  if(wTrack)wTrack.innerHTML+=wTrack.innerHTML;
+  const wCards=wTrack?[...wTrack.querySelectorAll(".wCard")]:[];
   if(svT&&svItems.length){
     const svOpen=()=>{const w=window.open("about:blank","_blank");if(w){try{w.opener=null;const it=svItems[svFocus];if(it)w.document.title=it.textContent;}catch(err){}}};
     svT.addEventListener("pointerenter",e=>{svPY=e.clientY;svPX=e.clientX;});
@@ -819,6 +968,33 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
       sp.textContent=ch;
       s.appendChild(sp);
       chars.push(sp);
+    }
+  }
+  const gChars=[];
+  if(gT){
+    const raw=gT.textContent;
+    gT.textContent="";
+    for(const ch of raw){
+      if(ch===" "){gT.appendChild(document.createTextNode(" "));continue;}
+      const sp=document.createElement("span");
+      sp.className="gch";
+      sp.textContent=ch;
+      sp._a={x:(Math.random()-.5)*1.1,y:-0.35-Math.random()*0.85,r:(Math.random()-.5)*900,ry:(Math.random()-.5)*420,s:0.15+Math.random()*0.35};
+      gT.appendChild(sp);
+      gChars.push(sp);
+    }
+  }
+  const wChars=[];
+  if(wT){
+    const raw=wT.textContent;
+    wT.textContent="";
+    for(const ch of raw){
+      if(ch===" "){wT.appendChild(document.createTextNode(" "));continue;}
+      const sp=document.createElement("span");
+      sp.className="wch";
+      sp.textContent=ch;
+      wT.appendChild(sp);
+      wChars.push(sp);
     }
   }
   const clamp=v=>Math.max(0,Math.min(1,v));
@@ -889,6 +1065,7 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
       }
     }
   }
+  const elOut=v=>v<=0?0:v>=1?1:Math.pow(2,-9*v)*Math.sin((v*9-.75)*(2*Math.PI/3))+1;
   function svTick(ts){
     if(svT&&svItems.length){
       const r=svT.getBoundingClientRect(),vh=window.innerHeight||document.documentElement.clientHeight;
@@ -923,12 +1100,127 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
         }
       } else {svLastT=0;svPrevY=window.scrollY||0;}
     }
+    if(gSec&&gT&&gChars.length){
+      const gr=gSec.getBoundingClientRect(),vh=window.innerHeight||1,vw=window.innerWidth||1;
+      if(gr.bottom>-250&&gr.top<vh+250){
+        const gp=clamp((vh-gr.top)/(vh*0.9));
+        const gn=gChars.length;
+        for(let i=0;i<gn;i++){
+          const c=gChars[i],d=c._a;
+          const t=clamp(gp*1.7-(i/gn)*0.85);
+          const e=elOut(t),inv=1-e;
+          const wave=Math.sin(ts/520+i*0.75)*3.2*e;
+          const wrot=Math.sin(ts/380+i*0.9)*3*e;
+          c.style.opacity=clamp(t*2.4).toFixed(3);
+          c.style.transform=`perspective(700px) translate3d(${(inv*d.x*vw).toFixed(1)}px,${(inv*d.y*vh*0.9+wave).toFixed(1)}px,0) rotateZ(${(inv*d.r+wrot).toFixed(1)}deg) rotateY(${(inv*d.ry).toFixed(1)}deg) scale(${(d.s+(1-d.s)*e).toFixed(3)})`;
+          c.style.filter=inv>0.03?`blur(${(inv*7).toFixed(1)}px)`:"none";
+        }
+      }
+    }
+    if(wSec&&wT&&wChars.length){
+      const wr=wSec.getBoundingClientRect(),vh=window.innerHeight||1;
+      if(wr.bottom>-250&&wr.top<vh+250){
+        const gp=clamp((vh-wr.top)/(vh*0.9));
+        const gn=wChars.length;
+        for(let i=0;i<gn;i++){
+          const c=wChars[i];
+          const t=clamp(gp*1.8-(i/gn)*0.9);
+          const e=elOut(t),inv=1-e;
+          const wav=Math.sin(ts/600+i*0.7)*5*e;
+          const flut=Math.sin(ts/430+i*0.8)*4*e;
+          c.style.opacity=clamp(t*2.5).toFixed(3);
+          c.style.transform=`perspective(700px) translateY(${(inv*45-wav).toFixed(1)}%) rotateX(${(-inv*100+flut).toFixed(1)}deg) scale(${(0.6+0.4*e).toFixed(3)})`;
+          c.style.filter=inv>0.03?`blur(${(inv*6).toFixed(1)}px)`:"none";
+        }
+      }
+    }
+    if(wSec&&wTrack&&wCards.length){
+      const wr2=wSec.getBoundingClientRect(),vh2=window.innerHeight||1;
+      if(wr2.bottom>-200&&wr2.top<vh2+200){
+        const sy=window.scrollY||0;
+        const dt=wkLastT?Math.min(.05,(ts-wkLastT)/1000):0;
+        wkLastT=ts;
+        const dsy=sy-wkPrevY;wkPrevY=sy;
+        const push=Math.abs(dsy)>400?0:dsy;
+        const half=wTrack.scrollWidth/2||1;
+        wkX=(wkX+dt*46+push*0.55)%half;
+        if(wkX<0)wkX+=half;
+        wTrack.style.transform=`translate3d(${(-wkX).toFixed(1)}px,0,0)`;
+        for(let i=0;i<wCards.length;i++){
+          const c=wCards[i],ph=ts/1000*1.1+i*0.85;
+          const ry=Math.sin(ph)*9+(i%2?8:-8);
+          const ty=Math.sin(ph*0.8)*10;
+          const rz=Math.sin(ph)*1.6+(i%2?1.1:-1.1);
+          c.style.transform=`rotateY(${ry.toFixed(1)}deg) translateY(${ty.toFixed(1)}px) rotateZ(${rz.toFixed(1)}deg)`;
+        }
+      } else {wkLastT=0;wkPrevY=window.scrollY||0;}
+    }
     requestAnimationFrame(svTick);
   }
   requestAnimationFrame(svTick);
   window.addEventListener("scroll",update,{passive:true});
   window.addEventListener("resize",update,{passive:true});
   update();
+})();
+</script>
+<script>
+(function(){
+  const cSec=document.getElementById("contact");
+  if(!cSec)return;
+  const cT=document.getElementById("contactTitle"),
+        cS=document.getElementById("contactSub"),
+        mark=document.getElementById("contactMark"),
+        grid=document.getElementById("footGrid"),
+        toTop=document.getElementById("toTop");
+  const chars=[];
+  if(cT){
+    const raw=cT.textContent;
+    cT.textContent="";
+    for(const ch of raw){
+      const sp=document.createElement("span");
+      sp.className="cch";
+      sp.textContent=ch===" "?"\u00a0":ch;
+      cT.appendChild(sp);
+      chars.push(sp);
+    }
+  }
+  const elOut=v=>v<=0?0:v>=1?1:Math.pow(2,-9*v)*Math.sin((v*9-.75)*(2*Math.PI/3))+1;
+  const clamp=v=>Math.max(0,Math.min(1,v));
+  if(grid){
+    if("IntersectionObserver" in window){
+      const io=new IntersectionObserver(es=>{
+        es.forEach(en=>{
+          if(en.isIntersecting){grid.classList.add("in");io.disconnect();}
+        });
+      },{threshold:.15});
+      io.observe(grid);
+    } else grid.classList.add("in");
+  }
+  let subOn=false;
+  function tick(ts){
+    const r=cSec.getBoundingClientRect(),vh=window.innerHeight||1;
+    if(r.top<vh+200&&r.bottom>-200){
+      const p=clamp((vh-r.top)/(vh*0.85));
+      for(let i=0;i<chars.length;i++){
+        const t=clamp(p*2.2-(i/chars.length)*1.1);
+        const e=elOut(t),inv=1-e;
+        chars[i].style.opacity=clamp(t*2.5).toFixed(3);
+        chars[i].style.transform=`translateY(${(inv*110).toFixed(1)}%) rotate(${(inv*10).toFixed(1)}deg)`;
+      }
+      if(cS&&!subOn&&p>0.3){subOn=true;cS.classList.add("in");}
+      if(mark){
+        const mw=mark.scrollWidth||1;
+        const u=(ts*0.035)%(mw*2);
+        const x=u<mw?u:mw*2-u;
+        mark.style.transform=`translate3d(${(-x).toFixed(1)}px,0,0)`;
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  const up=e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});};
+  if(toTop)toTop.addEventListener("click",up);
+  document.querySelectorAll("[data-top]").forEach(a=>a.addEventListener("click",up));
 })();
 </script>
 </body>
