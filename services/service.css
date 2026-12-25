@@ -1,0 +1,65 @@
+@import url("fonts.css");
+
+:root{
+  --paper:#f4f1ea;--ink:#141414;--mute:#86827a;--line:rgba(20,20,20,.1);--chip:#fbfaf6;
+  --spring:cubic-bezier(.34,1.56,.64,1);--out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+
+/* top bar */
+.svcTop{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(18px,5vw,56px);background:rgba(244,241,234,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.svcBrand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;letter-spacing:-.01em;font-size:16px;white-space:nowrap}
+.svcBrand i{width:32px;height:32px;border-radius:9px;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:17px}
+.svcNav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.svcNav a{font-size:13.5px;font-weight:500;text-decoration:none;padding:9px 15px;border-radius:99px;border:1px solid var(--line);transition:background .3s,color .3s,transform .3s var(--spring);white-space:nowrap}
+.svcNav a:hover{background:var(--ink);color:var(--paper);transform:translateY(-1px)}
+.svcNav a.primary{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.svcNav a.primary:hover{opacity:.86}
+
+/* main section: same paper/ink scheme and text animation as the About Us section */
+main.svcMain{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 65px);padding:8vh 24px 6vh;text-align:center}
+.svcEyebrow{font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:0 0 22px;opacity:0;animation:svcFade .7s .15s var(--out) forwards}
+@keyframes svcFade{to{opacity:1}}
+.svcWrap{position:relative;z-index:1;width:100%;max-width:780px}
+#svcTitle{font-size:clamp(48px,9vw,112px);font-weight:700;letter-spacing:-.04em;line-height:1;margin:0 0 28px;will-change:transform,opacity,filter;transform-origin:center center;opacity:0;transform:perspective(1000px) translate3d(120vw,-40px,-420px) rotateY(-58deg) rotateZ(-14deg) skewX(-18deg) scale(.55)}
+#svcSub{font-size:clamp(22px,3vw,34px);font-weight:500;letter-spacing:-.02em;color:var(--ink);line-height:1.45;max-width:44ch;margin:0 auto 44px}
+#svcSub .ch{opacity:.15;will-change:opacity}
+#svcCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;width:100%;max-width:780px;will-change:transform,opacity;opacity:0;transform:translateY(40px)}
+.sCard{background:var(--chip);border:1px solid var(--line);border-radius:18px;padding:24px 20px;text-align:left}
+.sCard b{display:block;font-size:28px;letter-spacing:-.03em;line-height:1.12;margin-bottom:6px;color:var(--ink)}
+.sCard span{display:block;font-size:13.5px;color:var(--mute);line-height:1.45}
+
+/* included items + actions */
+#svcIncludes{width:100%;max-width:780px;margin:34px auto 0;background:var(--chip);border:1px solid var(--line);border-radius:22px;padding:26px 24px;text-align:left;will-change:transform,opacity;opacity:0;transform:translateY(26px)}
+#svcIncludes h2{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0 0 16px}
+.svcChips{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 22px;padding:0;list-style:none}
+.svcChips li{font-size:13.5px;font-weight:500;line-height:1.3;padding:9px 14px;border:1px solid var(--line);border-radius:99px;background:var(--paper);color:var(--ink)}
+.svcActions{display:flex;flex-wrap:wrap;gap:10px;padding-top:20px;border-top:1px solid var(--line)}
+.svcCta,.svcBack{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:99px;font-size:14px;font-weight:600;text-decoration:none;transition:transform .3s var(--spring),opacity .3s,background .3s}
+.svcCta{background:var(--ink);color:var(--paper)}
+.svcBack{border:1px solid var(--line);color:var(--ink);background:var(--paper)}
+.svcCta:hover,.svcBack:hover{transform:translateY(-2px)}
+.svcCta:hover{opacity:.86}
+
+.svcFoot{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:26px clamp(18px,5vw,56px);border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.svcFoot a{text-decoration:none;color:var(--mute)}
+.svcFoot a:hover{color:var(--ink)}
+
+@media (max-width:760px){
+  .svcTop{padding:14px 16px}
+  .svcBrand{font-size:15px}
+  .svcBrand i{width:29px;height:29px;font-size:15px}
+  .svcNav a{padding:8px 12px;font-size:12.5px}
+  main.svcMain{min-height:auto;padding:7vh 18px 6vh}
+  .svcEyebrow{margin-bottom:16px}
+  #svcTitle{margin-bottom:18px}
+  #svcSub{font-size:18px;max-width:100%;margin:0 0 28px}
+  #svcCards{grid-template-columns:1fr;gap:12px}
+  .sCard{padding:18px 16px}
+  .sCard b{font-size:24px}
+  #svcIncludes{padding:22px 18px;border-radius:18px}
+}

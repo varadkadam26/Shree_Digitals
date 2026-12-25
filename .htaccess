@@ -1,0 +1,23 @@
+# Shree Digitals - Apache / LiteSpeed rules (works on Hostinger)
+
+# Serve the site when visitors open the domain root.
+DirectoryIndex book-library.html index.php index.html
+Options -Indexes
+
+# Block private files (database schema, docs, lock files, example config).
+<FilesMatch "(^\.|\.(sql|md|lock)$|\.example\.php$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Basic security headers.
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

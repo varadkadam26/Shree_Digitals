@@ -1,0 +1,3 @@
+# Private backend files (create config/config.php on the server)
+config/config.php
+config/installed.lock
