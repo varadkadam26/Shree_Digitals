@@ -144,5 +144,5 @@ Send another test enquiry. In the admin panel:
 - **Local preview**: the simple static preview (Python server on port 8080) cannot run PHP.
   Form sending and the admin panel only work on a PHP + MySQL server (Hostinger or any
   local PHP/MySQL setup).
-- The contact details shown on the site (`hello@shreedigitals.in`, phone, address) are
+- The contact details shown on the site (`hello@shreedigital.in`, phone, address) are
   still placeholders in `book-library.html`; update them when the real details are ready.
