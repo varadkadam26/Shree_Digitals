@@ -505,7 +505,7 @@ body.rec #cur{display:block}body.rec,body.rec *{cursor:none!important}
 </script>
 <div id="stage"></div>
 
-<div id="top">
+<div id="top" style="display:none">
   <div id="logo">Folio<br>Room</div>
   <div id="search">
     <label id="sbox"><svg viewBox="0 0 16 16" fill="none" stroke="#141414" stroke-width="1.6"><circle cx="7" cy="7" r="5.2"/><path d="m11 11 3.6 3.6"/></svg>
@@ -528,7 +528,7 @@ body.rec #cur{display:block}body.rec,body.rec *{cursor:none!important}
 <div id="hero">
   <h1><span class="ln"><span>Shree <span id="mini" title="Shuffle the shelf"><span id="miniIn"><span class="mf a"></span><span class="mf b"></span></span></span> Digital</span></span></h1>
   <p id="sub">A digital library of design books for curious creatives.</p>
-  <button id="cta"><span id="ctaT">View Collections</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+  <button id="cta"><span id="ctaT">View Designs</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
   <div id="chips"></div>
 </div>
 
@@ -789,7 +789,7 @@ addEventListener('keydown',e=>{
 });
 
 /* ---------- layouts ---------- */
-function setMode(m){mode=m;document.body.classList.toggle('grid',m==='grid');$('#ctaT').textContent=m==='grid'?'Back to Orbit':'View Collections';
+function setMode(m){mode=m;document.body.classList.toggle('grid',m==='grid');$('#ctaT').textContent=m==='grid'?'Back to Orbit':'View Designs';
   $$('#layoutBtns button').forEach(b=>b.classList.toggle('on',b.dataset.l===m));BOOKS.forEach(b=>{b.v.rz+=(b.seed-.5)*80;b.v.z+=300})}
 $('#cta').onclick=()=>setMode(mode==='grid'?'orbit':'grid');
 $$('#layoutBtns button').forEach(b=>b.onclick=()=>setMode(b.dataset.l));
@@ -847,14 +847,15 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
 <section id="services" aria-labelledby="servicesHead">
   <div id="servicesWrap">
     <h2 id="servicesHead">Our Services</h2>
-    <div id="servicesTitle" role="img" aria-label="Our Services: Brand, Print, Digital, Signage, Motion, Social">
+    <div id="servicesTitle" role="img" aria-label="Our Services: Safety Poster, Quality Poster, EHS Digital Board, Sunboard, Star Flex, Star Flex with Metal Frame, Photo Frame Safety Poster">
       <span class="svList" aria-hidden="true">
-        <span class="svItem" data-page="services/brand.html">Brand</span>
-        <span class="svItem" data-page="services/print.html">Print</span>
-        <span class="svItem" data-page="services/digital.html">Digital</span>
-        <span class="svItem" data-page="services/signage.html">Signage</span>
-        <span class="svItem" data-page="services/motion.html">Motion</span>
-        <span class="svItem" data-page="services/social.html">Social</span>
+        <span class="svItem" data-page="services/safety-poster.html">Safety Poster</span>
+        <span class="svItem" data-page="services/quality-poster.html">Quality Poster</span>
+        <span class="svItem" data-page="services/ehs-digital-board.html">EHS Digital Board</span>
+        <span class="svItem" data-page="services/sunboard.html">Sunboard</span>
+        <span class="svItem" data-page="services/star-flex.html">Star Flex</span>
+        <span class="svItem" data-page="services/star-flex-metal-frame.html">Star Flex with Metal Frame</span>
+        <span class="svItem" data-page="services/photo-frame-safety-poster.html">Photo Frame Safety Poster</span>
       </span>
       <span class="svArrow" aria-hidden="true"><span>
         <svg viewBox="0 0 58 28" aria-hidden="true"><path d="M3 14h50M41 5l12 9-12 9" fill="none" stroke="#f4f1ea" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -914,7 +915,7 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
   <footer id="footerCard" aria-label="Site footer">
     <div class="fGrid footReveal" id="footGrid">
       <div class="fCol"><h4>Site Map</h4><a href="#" data-top>Home</a><a href="#about">About Us</a><a href="#clients">Clients</a><a href="#services">Services</a><a href="#gallery">Design Gallery</a><a href="#work">Past Work</a></div>
-      <div class="fCol"><h4>Services</h4><a href="services/brand.html">Brand</a><a href="services/print.html">Print</a><a href="services/digital.html">Digital</a><a href="services/signage.html">Signage</a><a href="services/motion.html">Motion</a><a href="services/social.html">Social</a></div>
+      <div class="fCol"><h4>Services</h4><a href="services/safety-poster.html">Safety Poster</a><a href="services/quality-poster.html">Quality Poster</a><a href="services/ehs-digital-board.html">EHS Digital Board</a><a href="services/sunboard.html">Sunboard</a><a href="services/star-flex.html">Star Flex</a><a href="services/star-flex-metal-frame.html">Star Flex with Metal Frame</a><a href="services/photo-frame-safety-poster.html">Photo Frame Safety Poster</a></div>
       <div class="fCol"><h4>Reach Us</h4><a href="mailto:hello@shreedigital.in">hello@shreedigital.in</a><a href="tel:+919876543210">+91 98765 43210</a><a href="https://wa.me/919876543210" target="_blank" rel="noopener">WhatsApp</a><a href="https://maps.google.com/?q=Pune" target="_blank" rel="noopener">Pune, Maharashtra</a></div>
       <div class="fCol"><h4>Follow</h4><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a><a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a></div>
     </div>
@@ -951,7 +952,7 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
   if(wTrack)wTrack.innerHTML+=wTrack.innerHTML;
   const wCards=wTrack?[...wTrack.querySelectorAll(".wCard")]:[];
   if(svT&&svItems.length){
-    const svOpen=()=>{const it=svItems[svFocus];const url=(it&&it.dataset.page)||"services/brand.html";const w=window.open(url,"_blank");if(w){try{w.opener=null;}catch(err){}}};
+    const svOpen=()=>{const it=svItems[svFocus];const url=(it&&it.dataset.page)||"services/safety-poster.html";const w=window.open(url,"_blank");if(w){try{w.opener=null;}catch(err){}}};
     svT.addEventListener("pointerenter",e=>{svPY=e.clientY;svPX=e.clientX;});
     svT.addEventListener("pointerdown",e=>{
       if(e.pointerType==="mouse"&&e.button!==0)return;
