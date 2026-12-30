@@ -1,4 +1,4 @@
-# Shree Digitals - Hosting & Backend Guide (Hostinger)
+# Shree Digital - Hosting & Backend Guide (Hostinger)
 
 The website is still one HTML file (`book-library.html`) with plain CSS and JavaScript.
 No Node.js and no three.js are used anywhere.
@@ -108,9 +108,9 @@ When you have the mailbox details, edit the `smtp` block in `config/config.php`:
     'user' => 'hello@yourdomain.com',
     'pass' => 'MAILBOX_PASSWORD',
     'from_email' => 'hello@yourdomain.com',
-    'from_name' => 'Shree Digitals Website',
+    'from_name' => 'Shree Digital Website',
     'to_email' => 'hello@yourdomain.com',   // owner inbox; add more with commas
-    'to_name' => 'Shree Digitals',
+    'to_name' => 'Shree Digital',
     'timeout' => 15,
 ],
 ```

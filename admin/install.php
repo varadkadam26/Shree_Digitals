@@ -79,7 +79,7 @@ admin_header('Setup', false);
 ?>
 <main class="authWrap">
   <div class="authCard installCard">
-    <div class="authBrand">Shree Digitals</div>
+    <div class="authBrand">Shree Digital</div>
 
     <?php if ($done): ?>
       <h1>Backend is ready</h1>

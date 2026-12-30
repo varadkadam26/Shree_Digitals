@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Shared bootstrap for the Shree Digitals backend.
+ * Shared bootstrap for the Shree Digital backend.
  * Works with PHP 8.0+ on shared hosting (Hostinger / LiteSpeed).
  */
 
@@ -36,7 +36,7 @@ function sd_config(): array
 
     $defaults = [
         'site' => [
-            'name' => 'Shree Digitals',
+            'name' => 'Shree Digital',
             'timezone' => 'Asia/Kolkata',
         ],
         'db' => [
@@ -55,9 +55,9 @@ function sd_config(): array
             'user' => '',
             'pass' => '',
             'from_email' => '',
-            'from_name' => 'Shree Digitals',
+            'from_name' => 'Shree Digital',
             'to_email' => '',
-            'to_name' => 'Shree Digitals',
+            'to_name' => 'Shree Digital',
             'timeout' => 15,
         ],
         'security' => [

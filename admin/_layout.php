@@ -5,7 +5,7 @@ require_once dirname(__DIR__) . '/app/bootstrap.php';
 
 function admin_header(string $title, bool $nav = true): void
 {
-    $site = 'Shree Digitals';
+    $site = 'Shree Digital';
     try {
         $site = (string)(sd_config()['site']['name'] ?? $site);
     } catch (\Throwable $e) {
@@ -68,7 +68,7 @@ function admin_config_error(): void
     ?>
 <main class="authWrap">
   <div class="authCard">
-    <div class="authBrand">Shree Digitals</div>
+    <div class="authBrand">Shree Digital</div>
     <h1>Setup required</h1>
     <p class="muted">The backend is not configured yet.</p>
     <ol class="steps">

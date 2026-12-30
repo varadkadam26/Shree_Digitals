@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 /**
- * Shree Digitals - backend configuration.
+ * Shree Digital - backend configuration.
  *
  * SETUP ON HOSTINGER
  * 1. Copy this file to config/config.php (same folder).
@@ -16,7 +16,7 @@ declare(strict_types=1);
 
 return [
     'site' => [
-        'name' => 'Shree Digitals',
+        'name' => 'Shree Digital',
         'timezone' => 'Asia/Kolkata',
     ],
 
@@ -42,9 +42,9 @@ return [
         'user' => 'hello@yourdomain.com',
         'pass' => 'SMTP_PASSWORD_HERE',
         'from_email' => 'hello@yourdomain.com',
-        'from_name' => 'Shree Digitals Website',
+        'from_name' => 'Shree Digital Website',
         'to_email' => 'hello@yourdomain.com',   // Owner inbox. Add more with commas if needed.
-        'to_name' => 'Shree Digitals',
+        'to_name' => 'Shree Digital',
         'timeout' => 15,
     ],
 

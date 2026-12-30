@@ -1,4 +1,4 @@
--- Shree Digitals - database schema (MySQL / MariaDB)
+-- Shree Digital - database schema (MySQL / MariaDB)
 -- The admin/install.php page runs these same statements automatically.
 -- Import this file only if you prefer to create the tables manually in phpMyAdmin.
 

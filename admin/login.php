@@ -53,7 +53,7 @@ admin_header('Login', false);
 ?>
 <main class="authWrap">
   <div class="authCard">
-    <div class="authBrand">Shree Digitals</div>
+    <div class="authBrand">Shree Digital</div>
     <h1>Admin Login</h1>
     <p class="muted">Sign in to view website enquiries.</p>
 
