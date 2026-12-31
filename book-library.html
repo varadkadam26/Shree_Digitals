@@ -531,7 +531,7 @@ body.rec #cur{display:block}body.rec,body.rec *{cursor:none!important}
 </nav>
 
 <div id="hero">
-  <h1><span class="ln"><span>Shree <span id="mini" title="Shuffle the shelf"><span id="miniIn"><span class="mf a"></span><span class="mf b"></span></span></span> Digital</span></span></h1>
+  <h1><span class="ln"><span>Shree Digital</span></span></h1>
   <p id="sub">A digital library of design books for curious creatives.</p>
   <button id="cta"><span id="ctaT">View Designs</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
   <div id="chips"></div>
@@ -558,21 +558,21 @@ body.rec #cur{display:block}body.rec,body.rec *{cursor:none!important}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const REC=/[?&]rec/.test(location.search);if(REC)document.body.classList.add('rec');
 const CF='https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_';
-const IMG=(id,w)=>`https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(CF+id+'.png')}&w=${w}&q=85`;
+const IMG=(id,w)=>id.startsWith('posters/')?id:`https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(CF+id+'.png')}&w=${w}&q=85`;
 /* id, title, author, category, pages, year, score, cover colour, spine colour, endpaper, note */
 const BOOKS=[
- ['20261121_033327_214ed3f3-b77e-440f-aba1-a8f6bfef39e1','GRID','Ines Vahl','Layout',248,2023,4.9,'#ecebe6','#cfccc4','#1a1a1a','The modular grid explained without dogma: 60 real layouts rebuilt column by column, from timetables to museum walls.'],
- ['20261121_033326_84bf819c-5088-4118-894d-254c41530560','LOUD','Marco Teller','Posters',192,2024,4.7,'#f26b1d','#c9520f','#141414','Posters that refuse to whisper. A field guide to scale, contrast and the courage to crop.'],
- ['20261121_033326_08a6f155-e502-4d1d-95a6-60b7769e8b67','Rules of Marks','Juno Okafor','Branding',212,2024,4.8,'#efe6d4','#1f4fd6','#f26b1d','How a circle becomes a company. Logos, symbols and the quiet grammar that makes a mark feel inevitable.'],
- ['20261121_033326_c5a053e3-7715-4568-9125-10dbe94553a2','Shaping Identity','Elena Marsh','Branding',304,2022,4.9,'#1f4a3a','#163629','#efe6d4','Identity systems as places people want to belong to — with case files from twelve studios.'],
- ['20261121_033326_55f0fe07-e4ee-4593-9f95-048d16d00ff6','Make it Matter','Theo Brandt','Typography',176,2025,4.6,'#c9b8ee','#a995d8','#f7d23e','Short essays on type that does a job: signage, protest, packaging and the kindness of legibility.'],
- ['20261121_033326_6b08a110-3b3e-4ec5-bc4b-c74529c150d5','Type Weather','Ada Kowal','Typography',228,2024,4.8,'#1d4fd6','#153ba3','#f4f1ea','Why some letters feel cold and others warm. A mood atlas of 400 typefaces, sorted by climate.'],
- ['20261121_033327_682c9cb0-53ec-4295-be49-f580b5c227df','Small Ideas, Big Change','Rui Sato','Posters',160,2023,4.5,'#f0491f','#c23612','#141414','One idea per page. A pocket manifesto for designers who want to move people, not pixels.'],
- ['20261121_033326_a0acd858-b948-4dfc-ab4e-1c231920b1d3','Quiet Systems','Noor Haddad','Layout',196,2022,4.7,'#b9b7b2','#8f8d88','#141414','Restraint as a method. Whitespace, rhythm and the systems behind calm interfaces and books.'],
- ['20261121_033349_28c091d1-780b-4588-a455-5005f6e8cf61','Colour Is a Verb','Lena Fosse','Posters',184,2025,4.6,'#ec3d8c','#bf2a6c','#ffe066','Colour as action: 120 palettes that change how a room, a page or a brand behaves.'],
- ['20261121_033349_daee32f0-2cba-4282-9a73-3a9867931dba','Letters in Motion','Kai Mendez','Typography',220,2025,4.8,'#121212','#000000','#d7ff3a','The kinetic type handbook: timing, easing and how to make words move without losing their meaning.'],
- ['20261121_033349_da8b7941-c1f0-47e8-b671-f0e1c4059711','The Honest Page','Clara Weiss','Layout',264,2021,4.9,'#f4f0e6','#d8d2c3','#d62b20','Editorial layout without tricks — hierarchy, measure and the respect a reader deserves.'],
- ['20261121_033348_9e021045-5de0-46f4-bc5d-c9dda64062c3','Signal & Noise','Omar Reyes','Branding',236,2024,4.7,'#f5e72d','#d6c61b','#141414','Branding in a crowded world: how distinct brands cut through without shouting louder.']
+ ['posters/poster-1.png','GRID','Ines Vahl','Layout',248,2023,4.9,'#ecebe6','#cfccc4','#1a1a1a','The modular grid explained without dogma: 60 real layouts rebuilt column by column, from timetables to museum walls.'],
+ ['posters/poster-2.png','LOUD','Marco Teller','Posters',192,2024,4.7,'#f26b1d','#c9520f','#141414','Posters that refuse to whisper. A field guide to scale, contrast and the courage to crop.'],
+ ['posters/poster-3.jpg','Rules of Marks','Juno Okafor','Branding',212,2024,4.8,'#efe6d4','#1f4fd6','#f26b1d','How a circle becomes a company. Logos, symbols and the quiet grammar that makes a mark feel inevitable.'],
+ ['posters/poster-4.jpg','Shaping Identity','Elena Marsh','Branding',304,2022,4.9,'#1f4a3a','#163629','#efe6d4','Identity systems as places people want to belong to — with case files from twelve studios.'],
+ ['posters/poster-5.jpg','Make it Matter','Theo Brandt','Typography',176,2025,4.6,'#c9b8ee','#a995d8','#f7d23e','Short essays on type that does a job: signage, protest, packaging and the kindness of legibility.'],
+ ['posters/poster-6.jpg','Type Weather','Ada Kowal','Typography',228,2024,4.8,'#1d4fd6','#153ba3','#f4f1ea','Why some letters feel cold and others warm. A mood atlas of 400 typefaces, sorted by climate.'],
+ ['posters/poster-7.jpg','Small Ideas, Big Change','Rui Sato','Posters',160,2023,4.5,'#f0491f','#c23612','#141414','One idea per page. A pocket manifesto for designers who want to move people, not pixels.'],
+ ['posters/poster-8.jpg','Quiet Systems','Noor Haddad','Layout',196,2022,4.7,'#b9b7b2','#8f8d88','#141414','Restraint as a method. Whitespace, rhythm and the systems behind calm interfaces and books.'],
+ ['posters/poster-9.jpg','Colour Is a Verb','Lena Fosse','Posters',184,2025,4.6,'#ec3d8c','#bf2a6c','#ffe066','Colour as action: 120 palettes that change how a room, a page or a brand behaves.'],
+ ['posters/poster-10.jpg','Letters in Motion','Kai Mendez','Typography',220,2025,4.8,'#121212','#000000','#d7ff3a','The kinetic type handbook: timing, easing and how to make words move without losing their meaning.'],
+ ['posters/poster-11.png','The Honest Page','Clara Weiss','Layout',264,2021,4.9,'#f4f0e6','#d8d2c3','#d62b20','Editorial layout without tricks — hierarchy, measure and the respect a reader deserves.'],
+ ['posters/poster-12.png','Signal & Noise','Omar Reyes','Branding',236,2024,4.7,'#f5e72d','#d6c61b','#141414','Branding in a crowded world: how distinct brands cut through without shouting louder.']
 ].map((b,i)=>({i,id:b[0],t:b[1],a:b[2],cat:b[3],pg:b[4],yr:b[5],sc:b[6],bg:b[7],sp:b[8],end:b[9],note:b[10],
   seed:Math.sin(i*91.7)*.5+.5, tilt:[-16,12,-8,15,-13,9,-18,11,-6,17,-12,7][i]}));
 const BYI=[...BOOKS];
@@ -589,6 +589,9 @@ BOOKS.forEach(b=>{
     <div class="face front"><div class="cv"><img alt="${b.t} cover" draggable="false" src="${IMG(b.id,900)}"></div><div class="inside"></div></div></div>`;
   stage.appendChild(el);
   b.el=el;b.sh=sh;b.b3d=el.firstElementChild;b.front=el.querySelector('.front');
+  const img=el.querySelector('.cv img');
+  const fit=()=>{if(img&&img.naturalWidth&&img.naturalHeight){const r=img.naturalWidth/img.naturalHeight,area=185*255,w=Math.round(Math.sqrt(area*r)),h=Math.round(Math.sqrt(area/r));b.b3d.style.setProperty('--w',w+'px');b.b3d.style.setProperty('--h',h+'px');b.el.style.width=w+'px';b.el.style.height=h+'px';}};
+  if(img){if(img.complete)fit();else img.addEventListener('load',fit);}
   // spring state
   b.p={x:innerWidth/2,y:innerHeight/2,z:0,rx:0,ry:0,rz:0,s:.2,o:0,open:0};
   b.v={x:0,y:0,z:0,rx:0,ry:0,rz:0,s:0,o:0,open:0};
@@ -849,6 +852,7 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
           <div class="cCard" style="--i:2"><div class="cLogo"><img src="clients/jsw-realty.png" alt="JSW Realty"></div><span>JSW Realty</span></div>
           <div class="cCard" style="--i:3"><div class="cLogo"><img src="clients/eversandai-construction.png" alt="Eversandai construction"></div><span>Eversandai construction</span></div>
           <div class="cCard" style="--i:4"><div class="cLogo"><img src="clients/dlf.png" alt="DLF"></div><span>DLF</span></div>
+          <div class="cCard" style="--i:5"><div class="cLogo"><img src="clients/raheja-universal.png" alt="Raheja Universal"></div><span>Raheja Universal</span></div>
         </div>
       </div>
     </div>
@@ -962,7 +966,7 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
   if(wTrack)wTrack.innerHTML+=wTrack.innerHTML;
   const wCards=wTrack?[...wTrack.querySelectorAll(".wCard")]:[];
   if(svT&&svItems.length){
-    const svOpen=()=>{const it=svItems[svFocus];const u=((it&&it.dataset.page)||"safetyposter/").replace(/\/$/,"");location.href=u;};
+    const svOpen=()=>{const it=svItems[svFocus];const u=((it&&it.dataset.page)||"safetyposter/").replace(/\/$/,"");if(window.__openService)window.__openService(u);else location.href=u;};
     svT.addEventListener("pointerenter",e=>{svPY=e.clientY;svPX=e.clientX;});
     svT.addEventListener("pointerdown",e=>{
       if(e.pointerType==="mouse"&&e.button!==0)return;
@@ -1320,6 +1324,67 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
       if(txt)txt.textContent="Send Message";
     }
   });
+})();
+</script>
+<style>
+#svcOverlay{position:fixed;inset:0;z-index:9999;background:#fff;display:none;flex-direction:column;opacity:0;transition:opacity .22s ease;}
+#svcOverlay.open{display:flex;opacity:1;}
+#svcOverlayBar{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:1px solid rgba(0,0,0,.08);background:#fff;flex:0 0 auto;}
+#svcOverlayBack{appearance:none;border:1px solid rgba(0,0,0,.15);background:#111;color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer;}
+#svcOverlayBack:hover{background:#222;}
+#svcOverlayFrame{width:100%;height:100%;border:0;flex:1 1 auto;background:#fff;}
+</style>
+<div id="svcOverlay" role="dialog" aria-modal="true" aria-label="Service details">
+  <div id="svcOverlayBar">
+    <button id="svcOverlayBack" type="button">&larr; Back to Services</button>
+  </div>
+  <iframe id="svcOverlayFrame" title="Service Details" loading="lazy"></iframe>
+</div>
+<script>
+(function(){
+  const SLUGS=["safetyposter","qualityposter","ehsdigitalboard","sunboard","starflex","starflexmetalframe","photoframesafetyposter"];
+  const overlay=document.getElementById("svcOverlay");
+  const frame=document.getElementById("svcOverlayFrame");
+  const backBtn=document.getElementById("svcOverlayBack");
+  const basePath=location.pathname.replace(/\/(safetyposter|qualityposter|ehsdigitalboard|sunboard|starflex|starflexmetalframe|photoframesafetyposter)\/?$/,"")||"/";
+  const slugUrl=slug=>(basePath.endsWith("/")?basePath:basePath+"/")+slug;
+
+  function openService(rawSlug,push=true){
+    const slug=String(rawSlug||"").replace(/^\/+|\/+$/g,"");
+    if(!SLUGS.includes(slug))return false;
+    frame.src="/"+slug+"/?v=2";
+    overlay.classList.add("open");
+    document.body.style.overflow="hidden";
+    if(push)history.pushState({svc:slug},"",slugUrl(slug));
+    return true;
+  }
+  function closeService(push=true){
+    if(!overlay.classList.contains("open"))return;
+    overlay.classList.remove("open");
+    document.body.style.overflow="";
+    frame.src="about:blank";
+    if(push)history.pushState({}, "", basePath);
+  }
+  window.__openService=s=>openService(s,true);
+
+  if(backBtn)backBtn.addEventListener("click",()=>closeService(true));
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeService(true);});
+  document.addEventListener("click",e=>{
+    const a=e.target&&e.target.closest?e.target.closest("a[href]"):null;
+    if(!a||a.target==="_blank")return;
+    const href=(a.getAttribute("href")||"").replace(/^\/+|\/+$/g,"");
+    if(SLUGS.includes(href)){
+      e.preventDefault();
+      openService(href,true);
+    }
+  });
+  window.addEventListener("popstate",()=>{
+    const m=location.pathname.match(/\/(safetyposter|qualityposter|ehsdigitalboard|sunboard|starflex|starflexmetalframe|photoframesafetyposter)\/?$/);
+    if(m)openService(m[1],false);
+    else closeService(false);
+  });
+  const initMatch=location.pathname.match(/\/(safetyposter|qualityposter|ehsdigitalboard|sunboard|starflex|starflexmetalframe|photoframesafetyposter)\/?$/);
+  if(initMatch)openService(initMatch[1],false);
 })();
 </script>
 </body>
