@@ -307,7 +307,11 @@ body.rec #cur{display:block}body.rec,body.rec *{cursor:none!important}
 #about{position:relative;z-index:50;margin-top:100vh;min-height:100vh;background:var(--paper);color:var(--ink);border-top:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12vh 24px;text-align:center}
 #aboutWrap{position:relative;z-index:1;width:100%;max-width:780px}
 #aboutTitle{font-size:clamp(48px,9vw,112px);font-weight:700;letter-spacing:-.04em;line-height:1;margin-bottom:28px;will-change:transform,opacity,filter;transform-origin:center center;opacity:0;transform:perspective(1000px) translate3d(120vw,-40px,-420px) rotateY(-58deg) rotateZ(-14deg) skewX(-18deg) scale(.55)}
-#aboutSub{font-size:clamp(22px,3vw,34px);font-weight:500;letter-spacing:-.02em;color:var(--ink);line-height:1.45;max-width:44ch;margin:0 auto 44px;opacity:1;transform:none}
+#aboutSub{font-size:clamp(18px,2.1vw,26px);font-weight:500;letter-spacing:-.02em;color:var(--ink);line-height:1.5;max-width:60ch;margin:0 auto 36px;opacity:1;transform:none}
+#aboutSub p{margin:0 0 18px}
+#aboutSub p:last-child{margin-bottom:0}
+#aboutSub strong{font-weight:700}
+#aboutSub .abTag{font-weight:700}
 #aboutSub .ch,#clientsSub .ch{opacity:.15;will-change:opacity}
 #aboutCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;width:100%;max-width:780px;will-change:transform,opacity;opacity:0;transform:translateY(40px)}
 .aCard{background:var(--chip);border:1px solid var(--line);border-radius:18px;padding:24px 20px;text-align:left}
@@ -354,7 +358,8 @@ body.rec #cur{display:block}body.rec,body.rec *{cursor:none!important}
 @media (max-width:760px){
   #about{padding:10vh 18px}
   #aboutTitle{margin-bottom:18px}
-  #aboutSub{font-size:18px;max-width:100%;margin:0 0 28px}
+  #aboutSub{font-size:16px;max-width:100%;margin:0 0 28px}
+  #aboutSub p{margin:0 0 14px}
   #aboutCards{grid-template-columns:1fr;gap:12px}
   .aCard{padding:18px 16px}
   .aCard b{font-size:24px}
@@ -809,11 +814,16 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
 <section id="about" aria-labelledby="aboutTitle">
   <div id="aboutWrap">
     <h2 id="aboutTitle">About Us</h2>
-    <p id="aboutSub">Shree Digital is a curated digital library built for curious minds. We bring together timeless design books, creative references, and thoughtful stories in one calm, tactile shelf.</p>
+    <div id="aboutSub">
+      <p>With over <strong>25 years of experience in the printing and branding industry</strong>, Mr. Murari Tawde brings expertise, quality and reliability to every project.</p>
+      <p>Specialising in <strong>corporate branding and large-format printing solutions</strong>, we offer a comprehensive range of services including flex, vinyl, sunboard, signage, safety boards and customised branding solutions for businesses across industries.</p>
+      <p>Driven by a commitment to quality, precision and timely execution, we believe in delivering impactful branding solutions that help businesses communicate better and create a lasting impression.</p>
+      <p class="abTag">25 Years of Experience. One Commitment &ndash; Quality That Speaks.</p>
+    </div>
     <div id="aboutCards">
-      <div class="aCard"><b>2,400+</b><span>Handpicked design, typography, and creative books.</span></div>
-      <div class="aCard"><b>186</b><span>Independent curators keeping the shelf fresh.</span></div>
-      <div class="aCard"><b>Weekly</b><span>New editions and collections added every Friday.</span></div>
+      <div class="aCard"><b>25+ Years</b><span>Of experience in the printing and branding industry.</span></div>
+      <div class="aCard"><b>Corporate Branding</b><span>And large-format printing solutions for every business.</span></div>
+      <div class="aCard"><b>One Commitment</b><span>Quality that speaks, with precision and on-time delivery.</span></div>
     </div>
   </div>
 </section>
@@ -824,10 +834,10 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
     <div id="clientsGrid">
       <div class="ringWrap r1">
         <div class="ring">
-          <div class="cCard" style="--i:0"><div class="cLogo"><img src="clients/lt-construction.png" alt="L&amp;T Construction"></div><span>L&amp;T Construction</span></div>
+          <div class="cCard" style="--i:0"><div class="cLogo"><img src="clients/larsen-toubro.png" alt="Larsen &amp; Toubro"></div><span>Larsen &amp; Toubro</span></div>
           <div class="cCard" style="--i:1"><div class="cLogo"><img src="clients/lt-realty.jpg" alt="L&amp;T Realty"></div><span>L&amp;T Realty</span></div>
           <div class="cCard" style="--i:2"><div class="cLogo"><img src="clients/tata-project.png" alt="Tata Project"></div><span>Tata Project</span></div>
-          <div class="cCard" style="--i:3"><div class="cLogo"><img src="clients/shapoorji-pallonji.png" alt="Shapoorji Pallonji"></div><span>Shapoorji Pallonji</span></div>
+          <div class="cCard" style="--i:3"><div class="cLogo"><img src="clients/shapoorji-pallonji-real-estate.png" alt="Shapoorji Pallonji Real Estate"></div><span>Shapoorji Pallonji Real Estate</span></div>
           <div class="cCard" style="--i:4"><div class="cLogo"><img src="clients/piramal-realty.png" alt="Piramal Realty"></div><span>Piramal Realty</span></div>
           <div class="cCard" style="--i:5"><div class="cLogo"><img src="clients/mehta-jaising.png" alt="Mehta Jaising"></div><span>Mehta Jaising</span></div>
         </div>
@@ -999,14 +1009,19 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
   }
   const chars=[];
   if(s){
-    const raw=s.textContent;
-    s.textContent="";
-    for(const ch of raw){
-      const sp=document.createElement("span");
-      sp.className="ch";
-      sp.textContent=ch;
-      s.appendChild(sp);
-      chars.push(sp);
+    const walk=document.createTreeWalker(s,NodeFilter.SHOW_TEXT),nodes=[];
+    while(walk.nextNode())nodes.push(walk.currentNode);
+    for(const node of nodes){
+      const frag=document.createDocumentFragment();
+      for(const ch of node.nodeValue){
+        if(ch===" "||ch==="\n"||ch==="\r"){frag.appendChild(document.createTextNode(ch));continue;}
+        const sp=document.createElement("span");
+        sp.className="ch";
+        sp.textContent=ch;
+        frag.appendChild(sp);
+        chars.push(sp);
+      }
+      node.parentNode.replaceChild(frag,node);
     }
   }
   const gChars=[];
