@@ -34,14 +34,43 @@ final class Mailer
 
         $c = \sd_config()['smtp'];
 
+        $mail = self::build($c, $data);
+
+        try {
+            self::prepare($mail, $c, $data);
+            $mail->send();
+            return [true, ''];
+        } catch (MailException $e) {
+            return [false, 'Mailer: ' . $e->getMessage()];
+        } catch (\Throwable $e) {
+            return [false, 'Mail error: ' . $e->getMessage()];
+        }
+    }
+
+    /**
+     * Make the message without sending it (used to check the addresses).
+     *
+     * @param array<string,mixed> $c smtp config
+     * @param array<string,string> $data enquiry data
+     */
+    private static function build(array $c, array $data): PHPMailer
+    {
         require_once SD_ROOT . '/lib/PHPMailer/src/Exception.php';
         require_once SD_ROOT . '/lib/PHPMailer/src/PHPMailer.php';
         require_once SD_ROOT . '/lib/PHPMailer/src/SMTP.php';
 
-        $mail = new PHPMailer(true);
+        return new PHPMailer(true);
+    }
 
-        try {
-            $mail->isSMTP();
+    /**
+     * Fill the SMTP and address settings.
+     *
+     * @param array<string,mixed> $c smtp config
+     * @param array<string,string> $data enquiry data
+     */
+    private static function prepare(PHPMailer $mail, array $c, array $data): void
+    {
+        $mail->isSMTP();
             $mail->CharSet = PHPMailer::CHARSET_UTF8;
             $mail->Host = trim((string)$c['host']);
             $mail->Port = (int)($c['port'] ?? 465);
@@ -61,7 +90,8 @@ final class Mailer
             if ($user !== '') {
                 $mail->SMTPAuth = true;
                 $mail->Username = $user;
-                $mail->Password = (string)($c['pass'] ?? '');
+                // Gmail shows App Passwords as 4 groups of 4 letters. Remove the spaces.
+                $mail->Password = str_replace(' ', '', (string)($c['pass'] ?? ''));
             } else {
                 $mail->SMTPAuth = false;
             }
@@ -74,6 +104,14 @@ final class Mailer
                 }
             }
 
+            // Copy list: the client inbox gets the same mail in CC.
+            foreach (explode(',', (string)($c['cc_email'] ?? '')) as $address) {
+                $address = trim($address);
+                if ($address !== '' && filter_var($address, FILTER_VALIDATE_EMAIL)) {
+                    $mail->addCC($address);
+                }
+            }
+
             if ($data['email'] !== '' && filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
                 $mail->addReplyTo($data['email'], str_replace(["\r", "\n"], ' ', $data['name']));
             }
@@ -82,14 +120,6 @@ final class Mailer
             $mail->Subject = 'New enquiry from ' . str_replace(["\r", "\n"], ' ', $data['name']) . ' - ' . (string)(\sd_config()['site']['name'] ?? 'Website');
             $mail->Body = self::htmlBody($data);
             $mail->AltBody = self::textBody($data);
-
-            $mail->send();
-            return [true, ''];
-        } catch (MailException $e) {
-            return [false, 'Mailer: ' . $e->getMessage()];
-        } catch (\Throwable $e) {
-            return [false, 'Mail error: ' . $e->getMessage()];
-        }
     }
 
     private static function htmlBody(array $data): string

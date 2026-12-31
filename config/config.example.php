@@ -32,19 +32,20 @@ return [
     ],
 
     // SMTP mailbox used to send enquiry notifications.
-    // For Hostinger email: host smtp.hostinger.com, port 465, secure ssl.
-    // For Gmail: host smtp.gmail.com, port 465, secure ssl, use an App Password.
+    // The mail goes to to_email (owner) and cc_email gets a copy (client).
+    // For Gmail: host smtp.gmail.com, port 465, secure ssl, user = the Gmail that made the App Password.
     'smtp' => [
         'enabled' => false,          // Set to true after filling host, user and pass.
-        'host' => 'smtp.hostinger.com',
+        'host' => 'smtp.gmail.com',
         'port' => 465,
         'secure' => 'ssl',           // 'ssl' (port 465), 'tls' (port 587) or '' (no encryption).
-        'user' => 'hello@yourdomain.com',
+        'user' => 'mitramsolutions@gmail.com',
         'pass' => 'SMTP_PASSWORD_HERE',
-        'from_email' => 'hello@yourdomain.com',
+        'from_email' => 'mitramsolutions@gmail.com',
         'from_name' => 'Shree Digital Website',
-        'to_email' => 'hello@yourdomain.com',   // Owner inbox. Add more with commas if needed.
+        'to_email' => 'mitramsolutions@gmail.com',          // You get the mail here.
         'to_name' => 'Shree Digital',
+        'cc_email' => 'shreeenter22@gmail.com',         // Client gets the copy in CC.
         'timeout' => 15,
     ],
 

@@ -5,7 +5,7 @@ namespace Sd;
 
 final class ContactService
 {
-    public const SERVICES = ['Brand', 'Print', 'Digital', 'Signage', 'Motion', 'Social', 'Other'];
+    public const SERVICES = ['Safety Poster', 'Quality Poster', 'EHS Digital Board', 'Sunboard', 'Star Flex', 'Star Flex with Metal Frame', 'Photo Frame Safety Poster'];
 
     /**
      * Validate, store and (optionally) email a website enquiry.

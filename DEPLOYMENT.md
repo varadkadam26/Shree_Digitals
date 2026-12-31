@@ -102,27 +102,29 @@ When you have the mailbox details, edit the `smtp` block in `config/config.php`:
 ```php
 'smtp' => [
     'enabled' => true,
-    'host' => 'smtp.hostinger.com',
+    'host' => 'smtp.gmail.com',
     'port' => 465,
     'secure' => 'ssl',
-    'user' => 'hello@yourdomain.com',
+    'user' => 'mitramsolutions@gmail.com',
     'pass' => 'MAILBOX_PASSWORD',
-    'from_email' => 'hello@yourdomain.com',
+    'from_email' => 'mitramsolutions@gmail.com',
     'from_name' => 'Shree Digital Website',
-    'to_email' => 'hello@yourdomain.com',   // owner inbox; add more with commas
+    'to_email' => 'mitramsolutions@gmail.com',          // owner inbox: gets the mail
     'to_name' => 'Shree Digital',
+    'cc_email' => 'shreeenter22@gmail.com',         // client inbox: gets the copy in CC
     'timeout' => 15,
 ],
 ```
 
-Typical values:
-- **Hostinger email**: host `smtp.hostinger.com`, port `465`, secure `ssl`
-  (or port `587`, secure `tls`). Use the full mailbox address as `user`.
-- **Gmail**: host `smtp.gmail.com`, port `465`, secure `ssl`, and an App Password
-  (normal Gmail passwords do not work for SMTP).
-- `from_email` should normally be the same mailbox as `user`.
-- For Hostinger email, also create the mailbox first in hPanel > **Emails** and check
-  that the domain's SPF/DKIM records are active so mail does not go to spam.
+- **Gmail**: host `smtp.gmail.com`, port `465`, secure `ssl`. `user`, `pass` and
+  `from_email` must belong to the Gmail account that made the App Password. A normal
+  Gmail password does not work for SMTP.
+- To make an App Password: enable 2-Step Verification in the Gmail account, then go to
+  Google Account > Security > App passwords and create one for "Mail".
+- `to_email` is the owner inbox (receives the mail). `cc_email` is the client inbox
+  (receives the copy in CC). Current setup: mail goes to `mitramsolutions@gmail.com`,
+  and `shreeenter22@gmail.com` gets the copy in CC. Leave `cc_email` empty to send
+  to the owner only. Use more than one address in `cc_email` with a comma.
 
 Send another test enquiry. In the admin panel:
 - "Email notification sent." means SMTP works.
@@ -144,5 +146,5 @@ Send another test enquiry. In the admin panel:
 - **Local preview**: the simple static preview (Python server on port 8080) cannot run PHP.
   Form sending and the admin panel only work on a PHP + MySQL server (Hostinger or any
   local PHP/MySQL setup).
-- The contact details shown on the site (`hello@shreedigital.in`, phone, address) are
-  still placeholders in `book-library.html`; update them when the real details are ready.
+- The email on the site (contact section and footer) is `shreeenter22@gmail.com`. The
+  phone, WhatsApp and address in `book-library.html` are still placeholders.
