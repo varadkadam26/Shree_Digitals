@@ -5,7 +5,7 @@ Options -Indexes
 
 # Clean service URLs without a trailing slash (shreedigital.co/safetyposter)
 RewriteEngine On
-RewriteRule ^(safetyposter|qualityposter|ehsdigitalboard|sunboard|starflex|starflexmetalframe|photoframesafetyposter)$ $1/ [L]
+RewriteRule ^(safetyposter|qualityposter|ehsdigitalboard|sunboard|starflex|starflexmetalframe|photoframesafetyposter|designgallery)$ $1/ [L]
 
 <FilesMatch "(^\.|\.(sql|md|lock)$|\.example\.php$)">
     <IfModule mod_authz_core.c>

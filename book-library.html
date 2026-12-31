@@ -473,20 +473,20 @@ body.rec #cur{display:block}body.rec,body.rec *{cursor:none!important}
 </head>
 <body>
 <div id="welcome" aria-label="Welcome to Shree Digital">
-  <div id="wText">श्री डिजिटल्स</div>
+  <div id="wText">श्री डिजिटल</div>
 </div>
 <script>
 (function(){
   const names=[
-    "श्री डिजिटल्स",       // Marathi
-    "শ্রী ডিজিটালস",       // Bengali
-    "શ્રી ડિજિટલ્સ",       // Gujarati
-    "ஸ்ரீ டிஜிட்டல்ஸ்",     // Tamil
-    "శ్రీ డిజిటల్స్",       // Telugu
-    "ಶ್ರೀ ಡಿಜಿಟಲ್ಸ್",       // Kannada
-    "ശ്രീ ഡിജിറ്റൽസ്",     // Malayalam
-    "ਸ਼੍ਰੀ ਡਿਜੀਟਲਸ",       // Punjabi
-    "ଶ୍ରୀ ଡିଜିଟାଲ୍ସ",       // Odia
+    "श्री डिजिटल",         // Marathi
+    "শ্রী ডিজিটাল",        // Bengali
+    "શ્રી ડિજિટલ",        // Gujarati
+    "ஸ்ரீ டிஜிட்டல்",      // Tamil
+    "శ్రీ డిజిటల్",        // Telugu
+    "ಶ್ರೀ ಡಿಜಿಟಲ್",        // Kannada
+    "ശ്രീ ഡിജിറ്റൽ",      // Malayalam
+    "ਸ਼੍ਰੀ ਡਿਜੀਟਲ",        // Punjabi
+    "ଶ୍ରୀ ଡିଜିଟାଲ୍",       // Odia
     "Shree Digital"       // English
   ];
   const el=document.getElementById("wText"),ov=document.getElementById("welcome");
@@ -532,7 +532,7 @@ body.rec #cur{display:block}body.rec,body.rec *{cursor:none!important}
 
 <div id="hero">
   <h1><span class="ln"><span>Shree Digital</span></span></h1>
-  <p id="sub">A digital library of design books for curious creatives.</p>
+  <p id="sub">25 Years of Experience. One Commitment – Quality That Speaks.</p>
   <button id="cta"><span id="ctaT">View Designs</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
   <div id="chips"></div>
 </div>
@@ -589,6 +589,7 @@ BOOKS.forEach(b=>{
     <div class="face front"><div class="cv"><img alt="${b.t} cover" draggable="false" src="${IMG(b.id,900)}"></div><div class="inside"></div></div></div>`;
   stage.appendChild(el);
   b.el=el;b.sh=sh;b.b3d=el.firstElementChild;b.front=el.querySelector('.front');
+  b.el.addEventListener('click',()=>{if(window.__openPosterBox)window.__openPosterBox(b);});
   const img=el.querySelector('.cv img');
   const fit=()=>{if(img&&img.naturalWidth&&img.naturalHeight){const r=img.naturalWidth/img.naturalHeight,area=innerWidth<=760?115*158:185*255,w=Math.round(Math.sqrt(area*r)),h=Math.round(Math.sqrt(area/r));b.b3d.style.setProperty('--w',w+'px','important');b.b3d.style.setProperty('--h',h+'px','important');b.b3d.style.width=w+'px';b.b3d.style.height=h+'px';if(b.front){b.front.style.width=w+'px';b.front.style.height=h+'px';b.front.style.margin=(-h/2)+'px 0 0 '+(-w/2)+'px';}b.el.style.width=w+'px';b.el.style.height=h+'px';}};
   window.addEventListener('resize',fit);
@@ -744,12 +745,7 @@ addEventListener('wheel',e=>{if(focusB)return;if(window.scrollY<window.innerHeig
 
 /* ---------- focus (open a book) ---------- */
 function openBook(b){
-  if(focusB===b)return;focusB=b;b.hov=0;b.openT=0;setTip(null);
-  document.body.classList.add('focus');
-  $('#pCat').textContent=b.cat+' · '+b.yr;$('#pT').textContent=b.t;$('#pA').textContent='by '+b.a;
-  $('#pPg').textContent=b.pg;$('#pYr').textContent=b.yr;$('#pRt').textContent=b.sc.toFixed(1);$('#pN').textContent=b.note;
-  syncSave();
-  clearTimeout(b._ot);b._ot=setTimeout(()=>{if(focusB===b)b.openT=.92},650);
+  if(window.__openPosterBox){window.__openPosterBox(b);return;}
 }
 function closeBook(){if(!focusB)return;focusB.openT=0;const b=focusB;b.v.rz+=40;focusB=null;document.body.classList.remove('focus')}
 function cycle(dir){if(!focusB)return;const act=BOOKS.filter(b=>b.active);const i=act.indexOf(focusB);const nb=act[(i+dir+act.length)%act.length];focusB.openT=0;focusB=null;openBook(nb)}
@@ -882,6 +878,35 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
   <div id="galleryWrap">
     <h2 id="galleryTitle">Design Gallery</h2>
     <p id="gallerySub">Explore selected design work and creative references from the Shree Digital collection.</p>
+    <a id="galMoreBtn" href="designgallery/">View More &rarr;</a>
+  </div>
+  <div id="galStrip" aria-label="Design gallery posters">
+    <div id="galTrack">
+      <div class="gCard" data-i="0"><img src="posters/poster-1.png" alt="Safety Poster 1"></div>
+      <div class="gCard" data-i="1"><img src="posters/poster-2.png" alt="Safety Poster 2"></div>
+      <div class="gCard" data-i="2"><img src="posters/poster-3.jpg" alt="Safety Poster 3"></div>
+      <div class="gCard" data-i="3"><img src="posters/poster-4.jpg" alt="Safety Poster 4"></div>
+      <div class="gCard" data-i="4"><img src="posters/poster-5.jpg" alt="Safety Poster 5"></div>
+      <div class="gCard" data-i="5"><img src="posters/poster-6.jpg" alt="Safety Poster 6"></div>
+      <div class="gCard" data-i="6"><img src="posters/poster-7.jpg" alt="Safety Poster 7"></div>
+      <div class="gCard" data-i="7"><img src="posters/poster-8.jpg" alt="Safety Poster 8"></div>
+      <div class="gCard" data-i="8"><img src="posters/poster-9.jpg" alt="Safety Poster 9"></div>
+      <div class="gCard" data-i="9"><img src="posters/poster-10.jpg" alt="Safety Poster 10"></div>
+      <div class="gCard" data-i="10"><img src="posters/poster-11.png" alt="Safety Poster 11"></div>
+      <div class="gCard" data-i="11"><img src="posters/poster-12.png" alt="Safety Poster 12"></div>
+      <div class="gCard" data-i="0"><img src="posters/poster-1.png" alt="Safety Poster 1"></div>
+      <div class="gCard" data-i="1"><img src="posters/poster-2.png" alt="Safety Poster 2"></div>
+      <div class="gCard" data-i="2"><img src="posters/poster-3.jpg" alt="Safety Poster 3"></div>
+      <div class="gCard" data-i="3"><img src="posters/poster-4.jpg" alt="Safety Poster 4"></div>
+      <div class="gCard" data-i="4"><img src="posters/poster-5.jpg" alt="Safety Poster 5"></div>
+      <div class="gCard" data-i="5"><img src="posters/poster-6.jpg" alt="Safety Poster 6"></div>
+      <div class="gCard" data-i="6"><img src="posters/poster-7.jpg" alt="Safety Poster 7"></div>
+      <div class="gCard" data-i="7"><img src="posters/poster-8.jpg" alt="Safety Poster 8"></div>
+      <div class="gCard" data-i="8"><img src="posters/poster-9.jpg" alt="Safety Poster 9"></div>
+      <div class="gCard" data-i="9"><img src="posters/poster-10.jpg" alt="Safety Poster 10"></div>
+      <div class="gCard" data-i="10"><img src="posters/poster-11.png" alt="Safety Poster 11"></div>
+      <div class="gCard" data-i="11"><img src="posters/poster-12.png" alt="Safety Poster 12"></div>
+    </div>
   </div>
 </section>
 <section id="work" aria-labelledby="workTitle">
@@ -1328,14 +1353,80 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
 })();
 </script>
 <style>
-.b3d .back,.b3d .spine,.b3d .edge,.b3d .top,.b3d .bot,.b3d .page1,.b3d .inside{display:none!important}
+.b3d .back,.b3d .spine,.b3d .edge,.b3d .top,.b3d .bot,.b3d .page1,.b3d .inside,#chips,#work{display:none!important}
 #svcOverlay{position:fixed;inset:0;z-index:9999;background:#fff;display:none;flex-direction:column;opacity:0;transition:opacity .22s ease;}
 #svcOverlay.open{display:flex;opacity:1;}
 #svcOverlayBar{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:1px solid rgba(0,0,0,.08);background:#fff;flex:0 0 auto;}
 #svcOverlayBack{appearance:none;border:1px solid rgba(0,0,0,.15);background:#111;color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer;}
 #svcOverlayBack:hover{background:#222;}
 #svcOverlayFrame{width:100%;height:100%;border:0;flex:1 1 auto;background:#fff;}
+#posterBox{position:fixed;inset:0;z-index:99999;background:rgba(17,16,14,.88);backdrop-filter:blur(8px);display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;}
+#posterBox.open{display:flex;}
+#posterBoxImg{max-width:92vw;max-height:80vh;width:auto;height:auto;object-fit:contain;border-radius:10px;box-shadow:0 24px 70px rgba(0,0,0,.45);display:block;user-select:none;}
+#posterBoxNav{display:flex;align-items:center;gap:14px;}
+.pbArrow{width:46px;height:46px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);color:#fff;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .15s,transform .15s;}
+.pbArrow:hover{background:rgba(255,255,255,.24);transform:scale(1.06);}
+#galStrip{width:100%;overflow:hidden;padding:28px 0 42px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);}
+#galTrack{display:flex;align-items:center;gap:22px;width:max-content;animation:galMarquee 38s linear infinite;}
+#galStrip:hover #galTrack{animation-play-state:paused;}
+@keyframes galMarquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.gCard{flex:0 0 auto;height:230px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 12px 30px rgba(0,0,0,.12);cursor:pointer;transition:transform .28s ease,box-shadow .28s ease;}
+.gCard:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 40px rgba(0,0,0,.18);}
+.gCard img{height:100%;width:auto;display:block;object-fit:contain;}
+#galMoreBtn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:11px 22px;border-radius:999px;background:#141311;color:#fff;font:600 14px/1 Inter,system-ui,sans-serif;text-decoration:none;transition:transform .2s,background .2s;}
+#galMoreBtn:hover{background:#2a2824;transform:translateY(-2px);}
+@media (max-width:760px){.gCard{height:165px;border-radius:10px;}#galTrack{gap:14px;animation-duration:28s;}}
 </style>
+<div id="posterBox" role="dialog" aria-modal="true" aria-label="Poster view">
+  <img id="posterBoxImg" alt="Poster">
+  <div id="posterBoxNav">
+    <button class="pbArrow" id="pbPrev" type="button" aria-label="Previous poster">&larr;</button>
+    <button class="pbArrow" id="pbNext" type="button" aria-label="Next poster">&rarr;</button>
+  </div>
+</div>
+<script>
+(function(){
+  const box=document.getElementById("posterBox"),img=document.getElementById("posterBoxImg"),prev=document.getElementById("pbPrev"),next=document.getElementById("pbNext");
+  const POSTERS=["posters/poster-1.png","posters/poster-2.png","posters/poster-3.jpg","posters/poster-4.jpg","posters/poster-5.jpg","posters/poster-6.jpg","posters/poster-7.jpg","posters/poster-8.jpg","posters/poster-9.jpg","posters/poster-10.jpg","posters/poster-11.png","posters/poster-12.png"];
+  let idx=0;
+  function show(i){
+    const list=(window.__api&&window.__api.BOOKS)||POSTERS.map(id=>({id}));
+    if(!list.length)return;
+    idx=(i+list.length)%list.length;
+    img.src=list[idx].id;
+    box.classList.add("open");
+    document.body.style.overflow="hidden";
+  }
+  function close(){
+    if(!box.classList.contains("open"))return;
+    box.classList.remove("open");
+    document.body.style.overflow="";
+  }
+  window.__openPosterBox=b=>show(typeof b==="number"?b:(b&&typeof b.i==="number"?b.i:0));
+  document.addEventListener("pointerup",e=>{
+    if(box.classList.contains("open"))return;
+    const bk=e.target&&e.target.closest?e.target.closest(".book"):null;
+    if(!bk)return;
+    const all=[...document.querySelectorAll("#stage .book")];
+    const i=all.indexOf(bk);
+    if(i>=0)show(i);
+  });
+  document.addEventListener("click",e=>{
+    const gc=e.target&&e.target.closest?e.target.closest(".gCard"):null;
+    if(gc)show(+gc.dataset.i||0);
+  });
+  if(prev)prev.addEventListener("click",e=>{e.stopPropagation();show(idx-1);});
+  if(next)next.addEventListener("click",e=>{e.stopPropagation();show(idx+1);});
+  if(img)img.addEventListener("click",e=>e.stopPropagation());
+  if(box)box.addEventListener("click",close);
+  document.addEventListener("keydown",e=>{
+    if(!box.classList.contains("open"))return;
+    if(e.key==="Escape")close();
+    else if(e.key==="ArrowLeft")show(idx-1);
+    else if(e.key==="ArrowRight")show(idx+1);
+  });
+})();
+</script>
 <div id="svcOverlay" role="dialog" aria-modal="true" aria-label="Service details">
   <div id="svcOverlayBar">
     <button id="svcOverlayBack" type="button">&larr; Back to Services</button>
