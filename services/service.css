@@ -63,3 +63,5 @@ main.svcMain{position:relative;overflow:hidden;display:flex;flex-direction:colum
   .sCard b{font-size:24px}
   #svcIncludes{padding:22px 18px;border-radius:18px}
 }
+
+.svcBrand i{display:none!important}

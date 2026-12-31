@@ -477,6 +477,11 @@ body.rec #cur{display:block}body.rec,body.rec *{cursor:none!important}
 </div>
 <script>
 (function(){
+  const ov=document.getElementById("welcome");
+  const navEntry=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];
+  const isReload=navEntry?navEntry.type==="reload":false;
+  const fromSameSite=document.referrer&&document.referrer.indexOf(location.origin)===0;
+  if(fromSameSite&&!isReload){if(ov)ov.remove();return;}
   const names=[
     "श्री डिजिटल",         // Marathi
     "শ্রী ডিজিটাল",        // Bengali
@@ -489,7 +494,7 @@ body.rec #cur{display:block}body.rec,body.rec *{cursor:none!important}
     "ଶ୍ରୀ ଡିଜିଟାଲ୍",       // Odia
     "Shree Digital"       // English
   ];
-  const el=document.getElementById("wText"),ov=document.getElementById("welcome");
+  const el=document.getElementById("wText");
   let i=0;const step=380; // 9*380 = 3420ms -> English shows at 3.42s, fade out at 4.5s, gone at 5.0s
   const t=setInterval(()=>{
     el.classList.add("out");
@@ -518,7 +523,6 @@ body.rec #cur{display:block}body.rec,body.rec *{cursor:none!important}
     <div id="res"></div>
   </div>
 </div>
-<div id="meta"><b>2,400</b> books · <b>186</b> curators<br>Updated every Friday</div>
 <button id="menuBtn" type="button" aria-label="Menu" aria-controls="menuDrop" aria-expanded="false"><span></span><span></span><span></span></button>
 <nav id="menuDrop" aria-label="Main menu">
   <a href="#" data-top>Home</a>
@@ -955,7 +959,7 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
   <footer id="footerCard" aria-label="Site footer">
     <div class="fGrid footReveal" id="footGrid">
       <div class="fCol"><h4>Site Map</h4><a href="#" data-top>Home</a><a href="#about">About Us</a><a href="#clients">Clients</a><a href="#services">Services</a><a href="#gallery">Design Gallery</a><a href="#work">Past Work</a></div>
-      <div class="fCol"><h4>Services</h4><a href="safetyposter/">Safety Poster</a><a href="qualityposter/">Quality Poster</a><a href="ehsdigitalboard/">EHS Digital Board</a><a href="sunboard/">Sunboard</a><a href="starflex/">Star Flex</a><a href="starflexmetalframe/">Star Flex with Metal Frame</a><a href="photoframesafetyposter/">Photo Frame Safety Poster</a></div>
+      <div class="fCol"><h4>Services</h4><a href="#services">Safety Poster</a><a href="#services">Quality Poster</a><a href="#services">EHS Digital Board</a><a href="#services">Sunboard</a><a href="#services">Star Flex</a><a href="#services">Star Flex with Metal Frame</a><a href="#services">Photo Frame Safety Poster</a></div>
       <div class="fCol"><h4>Reach Us</h4><a href="mailto:shreeenter22@gmail.com">shreeenter22@gmail.com</a><a href="tel:+919876543210">+91 98765 43210</a><a href="https://wa.me/919876543210" target="_blank" rel="noopener">WhatsApp</a><a href="https://maps.google.com/?q=27+Gr+Flr+4+J+R+Maisheri+Road+Opp+Dongri+Police+Station+Mumbai+400009" target="_blank" rel="noopener">27, Gr. Flr, 4, J. R. Maisheri Road, Opp Dongri Police Station, Mumbai 400 009</a></div>
       <div class="fCol"><h4>Follow</h4><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a><a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a></div>
     </div>
@@ -992,7 +996,7 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
   if(wTrack)wTrack.innerHTML+=wTrack.innerHTML;
   const wCards=wTrack?[...wTrack.querySelectorAll(".wCard")]:[];
   if(svT&&svItems.length){
-    const svOpen=()=>{const it=svItems[svFocus];const u=((it&&it.dataset.page)||"safetyposter/").replace(/\/$/,"");if(window.__openService)window.__openService(u);else location.href=u;};
+    const svOpen=()=>{};
     svT.addEventListener("pointerenter",e=>{svPY=e.clientY;svPX=e.clientX;});
     svT.addEventListener("pointerdown",e=>{
       if(e.pointerType==="mouse"&&e.button!==0)return;
@@ -1353,22 +1357,19 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
 })();
 </script>
 <style>
-.b3d .back,.b3d .spine,.b3d .edge,.b3d .top,.b3d .bot,.b3d .page1,.b3d .inside,#chips{display:none!important}
+.b3d .back,.b3d .spine,.b3d .edge,.b3d .top,.b3d .bot,.b3d .page1,.b3d .inside,#chips,#tip,#toast,.fLogo i{display:none!important}
 #work{height:0!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
-#contact{background:#141311!important;color:#f5f2eb!important}
-#contact .ctCard,#contact .cfField,#contact h2,#contact #contactSub,#contact #cfBtn,#footerCard .footReveal{opacity:1!important;transform:none!important}
-#contact h2,#contact .ctCard b,#contact #contactSub{color:#f5f2eb!important;opacity:1!important}
-#contact .cfField span,#contact .ctCard small{color:rgba(245,242,235,.6)!important}
-#contact .cfField input,#contact .cfField select,#contact .cfField textarea{background:rgba(255,255,255,.04)!important;border:1px solid rgba(255,255,255,.14)!important;color:#f5f2eb!important}
-#contact .ctCard{background:rgba(255,255,255,.03)!important;border:1px solid rgba(255,255,255,.14)!important}
-#contact #cfBtn{background:#f5f2eb!important;color:#141311!important}
-#contact{background:#f5f2eb!important;padding-bottom:0!important;margin-bottom:0!important}
-#footerCard{background:#f5f2eb!important;border-bottom-left-radius:0!important;border-bottom-right-radius:0!important;margin-bottom:0!important;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))!important}
-#contact{padding-bottom:0!important;margin-bottom:0!important}
-#footerCard{margin-bottom:0!important;border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}
+#contact{background:#141311!important;color:#f4f1ea!important;padding-bottom:0!important;margin-bottom:0!important}
+#contact .ctCard,#contact .cfField,#contact h2,#contact #contactSub,#contact #cfSubmit,#footerCard .footReveal,#footerCard .footReveal .fCol{opacity:1!important;transform:none!important}
+#contact h2,#contact .ctCard b,#contact #contactSub{color:#f4f1ea!important;opacity:1!important}
+#contact .cfField span,#contact .ctCard small{color:rgba(244,241,234,.62)!important}
+#contact .cfField input,#contact .cfField select,#contact .cfField textarea{background:rgba(244,241,234,.04)!important;border:1px solid rgba(244,241,234,.16)!important;color:#f4f1ea!important}
+#contact .ctCard{background:rgba(244,241,234,.03)!important;border:1px solid rgba(244,241,234,.16)!important}
+#contact #cfSubmit{background:#f4f1ea!important;color:#141311!important}
+#footerCard{background:#f4f1ea!important;color:#141311!important;border-bottom-left-radius:0!important;border-bottom-right-radius:0!important;margin-bottom:0!important;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))!important}
 #svcOverlay{position:fixed;inset:0;z-index:9999;background:#fff;display:none;flex-direction:column;opacity:0;transition:opacity .22s ease;}
 #svcOverlay.open{display:flex;opacity:1;}
-#svcOverlayBar{display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-bottom:1px solid rgba(0,0,0,.08);background:#fff;flex:0 0 auto;}
+#svcOverlayBar{display:none!important;}
 #svcOverlayBack{appearance:none;border:1px solid rgba(0,0,0,.15);background:#111;color:#fff;font:600 13px/1 Inter,system-ui,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer;}
 #svcOverlayBack:hover{background:#222;}
 #svcOverlayFrame{width:100%;height:100%;border:0;flex:1 1 auto;background:#fff;}
@@ -1387,7 +1388,7 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
 .gCard img{height:100%;width:auto;display:block;object-fit:contain;}
 #galMoreBtn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:11px 22px;border-radius:999px;background:#141311;color:#fff;font:600 14px/1 Inter,system-ui,sans-serif;text-decoration:none;transition:transform .2s,background .2s;}
 #galMoreBtn:hover{background:#2a2824;transform:translateY(-2px);}
-@media (max-width:760px){.gCard{height:165px;border-radius:10px;}#galTrack{gap:14px;animation-duration:28s;}}
+@media (max-width:760px){.gCard{height:165px;border-radius:10px;}#galTrack{gap:14px;animation-duration:28s;}#layoutBtns{left:50%!important;right:auto!important;transform:translateX(-50%)!important;}}
 </style>
 <div id="posterBox" role="dialog" aria-modal="true" aria-label="Poster view">
   <img id="posterBoxImg" alt="Poster">
