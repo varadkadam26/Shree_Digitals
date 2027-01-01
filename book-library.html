@@ -530,7 +530,6 @@ body.rec #cur{display:block}body.rec,body.rec *{cursor:none!important}
   <a href="#clients">Clients</a>
   <a href="#services">Services</a>
   <a href="#gallery">Design Gallery</a>
-  <a href="#work">Past Work</a>
   <a href="#contact">Contact Us</a>
 </nav>
 
@@ -959,7 +958,7 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
   </div>
   <footer id="footerCard" aria-label="Site footer">
     <div class="fGrid footReveal" id="footGrid">
-      <div class="fCol"><h4>Site Map</h4><a href="#" data-top>Home</a><a href="#about">About Us</a><a href="#clients">Clients</a><a href="#services">Services</a><a href="#gallery">Design Gallery</a><a href="#work">Past Work</a></div>
+      <div class="fCol"><h4>Site Map</h4><a href="#" data-top>Home</a><a href="#about">About Us</a><a href="#clients">Clients</a><a href="#services">Services</a><a href="#gallery">Design Gallery</a></div>
       <div class="fCol"><h4>Services</h4><a href="#services">Safety Poster</a><a href="#services">Quality Poster</a><a href="#services">EHS Digital Board</a><a href="#services">Sunboard</a><a href="#services">Star Flex</a><a href="#services">Star Flex with Metal Frame</a><a href="#services">Photo Frame Safety Poster</a></div>
       <div class="fCol"><h4>Reach Us</h4><a href="mailto:shreeenter22@gmail.com">shreeenter22@gmail.com</a><a href="tel:+919876543210">+91 98765 43210</a><a href="https://wa.me/919876543210" target="_blank" rel="noopener">WhatsApp</a><a href="https://maps.google.com/?q=27+Gr+Flr+4+J+R+Maisheri+Road+Opp+Dongri+Police+Station+Mumbai+400009" target="_blank" rel="noopener">27, Gr. Flr, 4, J. R. Maisheri Road, Opp Dongri Police Station, Mumbai 400 009</a></div>
       <div class="fCol"><h4>Follow</h4><a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a><a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a><a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a><a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a></div>
@@ -1360,12 +1359,17 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
 <style>
 .b3d .back,.b3d .spine,.b3d .edge,.b3d .top,.b3d .bot,.b3d .page1,.b3d .inside,#chips,#tip,#toast,.fLogo i{display:none!important}
 #work{height:0!important;min-height:0!important;padding:0!important;margin:0!important;overflow:hidden!important;opacity:0!important;pointer-events:none!important}
+#about,#aboutWrap,#aboutSub,#about p{text-align:left!important}
 #contact{background:#141311!important;color:#f4f1ea!important;padding-bottom:0!important;margin-bottom:0!important}
 #contact .ctCard,#contact .cfField,#contact h2,#contact #contactSub,#contact #cfSubmit,#footerCard .footReveal,#footerCard .footReveal .fCol{opacity:1!important;transform:none!important}
 #contact h2,#contact .ctCard b,#contact #contactSub{color:#f4f1ea!important;opacity:1!important}
 #contact .cfField span,#contact .ctCard small{color:rgba(244,241,234,.62)!important}
 #contact .cfField input,#contact .cfField select,#contact .cfField textarea{background:rgba(244,241,234,.04)!important;border:1px solid rgba(244,241,234,.16)!important;color:#f4f1ea!important}
 #contact .ctCard{background:rgba(244,241,234,.03)!important;border:1px solid rgba(244,241,234,.16)!important}
+#contact .ctCard:hover b{color:#141311!important}
+#contact .ctCard:hover small{color:rgba(20,19,17,.65)!important}
+#menuDrop a,#menuDrop a:hover,#menuDrop a:focus,#menuDrop a:active,#menuDrop a:visited{color:#141311!important}
+#menuDrop a:hover,#menuDrop a:focus,#menuDrop a:active{background:rgba(20,20,20,.08)!important}
 #contact #cfSubmit{background:#f4f1ea!important;color:#141311!important}
 #footerCard{background:#f4f1ea!important;color:#141311!important;border-bottom-left-radius:0!important;border-bottom-right-radius:0!important;margin-bottom:0!important;padding-bottom:calc(40px + env(safe-area-inset-bottom,0px))!important}
 #svcOverlay{position:fixed;inset:0;z-index:9999;background:#fff;display:none;flex-direction:column;opacity:0;transition:opacity .22s ease;}

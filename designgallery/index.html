@@ -19,14 +19,31 @@
 .pbArrow{width:46px;height:46px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);color:#fff;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center;transition:background .15s,transform .15s;}
 .pbArrow:hover{background:rgba(255,255,255,.24);transform:scale(1.06);}
 @media (max-width:760px){.dgGrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;}}
+.dgMenuWrap{position:relative;display:inline-flex;align-items:center;}
+.dgMenuBtn{width:38px;height:38px;border-radius:999px;border:1px solid rgba(20,19,17,.14);background:#fff;color:#141311;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;padding:0;}
+.dgMenuBtn span{width:16px;height:1.8px;background:#141311;border-radius:2px;display:block;}
+.dgMenuDrop{position:absolute;top:46px;right:0;min-width:170px;background:#fff;border:1px solid rgba(20,19,17,.12);border-radius:14px;box-shadow:0 16px 38px rgba(0,0,0,.14);padding:6px;display:none;flex-direction:column;z-index:50;}
+.dgMenuDrop.open{display:flex;}
+.dgMenuDrop a,.dgMenuDrop a:hover,.dgMenuDrop a:focus,.dgMenuDrop a:active,.dgMenuDrop a:visited{padding:9px 12px;border-radius:9px;color:#141311!important;text-decoration:none;font:500 13.5px/1.2 Inter,system-ui,sans-serif;}
+.dgMenuDrop a:hover,.dgMenuDrop a:focus,.dgMenuDrop a:active{background:rgba(20,19,17,.08)!important;color:#141311!important;}
 </style>
 </head>
 <body>
 <header class="svcTop">
   <a class="svcBrand" href="/book-library.html"><i>S</i><span>Shree Digital</span></a>
   <nav class="svcNav" aria-label="Gallery navigation">
-    <a href="/book-library.html#services">All Services</a>
     <a class="primary" href="/book-library.html#contact">Contact</a>
+    <div class="dgMenuWrap">
+      <button class="dgMenuBtn" id="dgMenuBtn" type="button" aria-label="Menu"><span></span><span></span><span></span></button>
+      <div class="dgMenuDrop" id="dgMenuDrop">
+        <a href="/book-library.html">Home</a>
+        <a href="/book-library.html#about">About Us</a>
+        <a href="/book-library.html#clients">Clients</a>
+        <a href="/book-library.html#services">Services</a>
+        <a href="/book-library.html#gallery">Design Gallery</a>
+        <a href="/book-library.html#contact">Contact Us</a>
+      </div>
+    </div>
   </nav>
 </header>
 <main class="svcMain">
@@ -108,12 +125,15 @@
   let idx=0;
   function show(i){if(!imgs.length)return;idx=(i+imgs.length)%imgs.length;img.src=imgs[idx];box.classList.add("open");document.body.style.overflow="hidden";}
   function close(){box.classList.remove("open");document.body.style.overflow="";}
-  document.getElementById("dgGrid").addEventListener("click",e=>{const it=e.target.closest(".dgItem");if(it)show(+it.dataset.i||0);});
+  const items=[...document.querySelectorAll(".dgItem")];
+  document.getElementById("dgGrid").addEventListener("click",e=>{const it=e.target.closest(".dgItem");if(it){const i=items.indexOf(it);if(i>=0)show(i);}});
   prev.addEventListener("click",e=>{e.stopPropagation();show(idx-1);});
   next.addEventListener("click",e=>{e.stopPropagation();show(idx+1);});
   img.addEventListener("click",e=>e.stopPropagation());
   box.addEventListener("click",close);
   document.addEventListener("keydown",e=>{if(!box.classList.contains("open"))return;if(e.key==="Escape")close();else if(e.key==="ArrowLeft")show(idx-1);else if(e.key==="ArrowRight")show(idx+1);});
+  const mBtn=document.getElementById("dgMenuBtn"),mDrop=document.getElementById("dgMenuDrop");
+  if(mBtn&&mDrop){mBtn.addEventListener("click",e=>{e.stopPropagation();mDrop.classList.toggle("open");});document.addEventListener("click",e=>{if(!e.target.closest(".dgMenuWrap"))mDrop.classList.remove("open");});}
 })();
 </script>
 </body>
