@@ -964,7 +964,10 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
     </div>
     <div class="fBar">
       <div class="fLogo"><i>S</i>Shree Digital</div>
-      <button class="fTop" id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></button>
+      <div class="fMid" style="display:flex;flex-direction:column;align-items:center;gap:8px;">
+        <button class="fTop" id="toTop" type="button" aria-label="Back to top"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg></button>
+        <div class="fCopy fCredit" style="text-align:center;white-space:nowrap;">Developed and designed by <a href="https://www.instagram.com/mitram_official/" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;font-weight:700;">MITRAM</a></div>
+      </div>
       <div class="fCopy">Copyright 2026 Shree Digital. All Rights Reserved.</div>
     </div>
   </footer>
@@ -1392,7 +1395,7 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
 .gCard img{height:100%;width:auto;display:block;object-fit:contain;}
 #galMoreBtn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:11px 22px;border-radius:999px;background:#141311;color:#fff;font:600 14px/1 Inter,system-ui,sans-serif;text-decoration:none;transition:transform .2s,background .2s;}
 #galMoreBtn:hover{background:#2a2824;transform:translateY(-2px);}
-@media (max-width:760px){.gCard{height:165px;border-radius:10px;}#galTrack{gap:14px;animation-duration:28s;}#layoutBtns{left:50%!important;right:auto!important;transform:translateX(-50%)!important;}}
+@media (max-width:760px){.gCard{height:165px;border-radius:10px;}#galTrack{gap:14px;animation-duration:28s;}#layoutBtns{left:50%!important;right:auto!important;transform:translateX(-50%)!important;}.fMid{display:contents!important;}.fLogo{grid-column:1;grid-row:1;}.fTop{grid-column:2;grid-row:1;justify-self:end;}.fCredit{grid-column:1/-1;grid-row:2;text-align:left!important;}.fBar>.fCopy{grid-column:1/-1;grid-row:3;text-align:left!important;}}
 </style>
 <div id="posterBox" role="dialog" aria-modal="true" aria-label="Poster view">
   <img id="posterBoxImg" alt="Poster">
