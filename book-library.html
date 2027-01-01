@@ -567,12 +567,10 @@ const BOOKS=[
  ['posters/poster-1.png','GRID','Ines Vahl','Layout',248,2023,4.9,'#ecebe6','#cfccc4','#1a1a1a','The modular grid explained without dogma: 60 real layouts rebuilt column by column, from timetables to museum walls.'],
  ['posters/poster-2.png','LOUD','Marco Teller','Posters',192,2024,4.7,'#f26b1d','#c9520f','#141414','Posters that refuse to whisper. A field guide to scale, contrast and the courage to crop.'],
  ['posters/poster-3.jpg','Rules of Marks','Juno Okafor','Branding',212,2024,4.8,'#efe6d4','#1f4fd6','#f26b1d','How a circle becomes a company. Logos, symbols and the quiet grammar that makes a mark feel inevitable.'],
- ['posters/poster-4.jpg','Shaping Identity','Elena Marsh','Branding',304,2022,4.9,'#1f4a3a','#163629','#efe6d4','Identity systems as places people want to belong to — with case files from twelve studios.'],
  ['posters/poster-5.jpg','Make it Matter','Theo Brandt','Typography',176,2025,4.6,'#c9b8ee','#a995d8','#f7d23e','Short essays on type that does a job: signage, protest, packaging and the kindness of legibility.'],
  ['posters/poster-6.jpg','Type Weather','Ada Kowal','Typography',228,2024,4.8,'#1d4fd6','#153ba3','#f4f1ea','Why some letters feel cold and others warm. A mood atlas of 400 typefaces, sorted by climate.'],
  ['posters/poster-7.jpg','Small Ideas, Big Change','Rui Sato','Posters',160,2023,4.5,'#f0491f','#c23612','#141414','One idea per page. A pocket manifesto for designers who want to move people, not pixels.'],
  ['posters/poster-8.jpg','Quiet Systems','Noor Haddad','Layout',196,2022,4.7,'#b9b7b2','#8f8d88','#141414','Restraint as a method. Whitespace, rhythm and the systems behind calm interfaces and books.'],
- ['posters/poster-9.jpg','Colour Is a Verb','Lena Fosse','Posters',184,2025,4.6,'#ec3d8c','#bf2a6c','#ffe066','Colour as action: 120 palettes that change how a room, a page or a brand behaves.'],
  ['posters/poster-10.jpg','Letters in Motion','Kai Mendez','Typography',220,2025,4.8,'#121212','#000000','#d7ff3a','The kinetic type handbook: timing, easing and how to make words move without losing their meaning.'],
  ['posters/poster-11.png','The Honest Page','Clara Weiss','Layout',264,2021,4.9,'#f4f0e6','#d8d2c3','#d62b20','Editorial layout without tricks — hierarchy, measure and the respect a reader deserves.'],
  ['posters/poster-12.png','Signal & Noise','Omar Reyes','Branding',236,2024,4.7,'#f5e72d','#d6c61b','#141414','Branding in a crowded world: how distinct brands cut through without shouting louder.']
@@ -889,24 +887,20 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
       <div class="gCard" data-i="0"><img src="posters/poster-1.png" alt="Safety Poster 1"></div>
       <div class="gCard" data-i="1"><img src="posters/poster-2.png" alt="Safety Poster 2"></div>
       <div class="gCard" data-i="2"><img src="posters/poster-3.jpg" alt="Safety Poster 3"></div>
-      <div class="gCard" data-i="3"><img src="posters/poster-4.jpg" alt="Safety Poster 4"></div>
       <div class="gCard" data-i="4"><img src="posters/poster-5.jpg" alt="Safety Poster 5"></div>
       <div class="gCard" data-i="5"><img src="posters/poster-6.jpg" alt="Safety Poster 6"></div>
       <div class="gCard" data-i="6"><img src="posters/poster-7.jpg" alt="Safety Poster 7"></div>
       <div class="gCard" data-i="7"><img src="posters/poster-8.jpg" alt="Safety Poster 8"></div>
-      <div class="gCard" data-i="8"><img src="posters/poster-9.jpg" alt="Safety Poster 9"></div>
       <div class="gCard" data-i="9"><img src="posters/poster-10.jpg" alt="Safety Poster 10"></div>
       <div class="gCard" data-i="10"><img src="posters/poster-11.png" alt="Safety Poster 11"></div>
       <div class="gCard" data-i="11"><img src="posters/poster-12.png" alt="Safety Poster 12"></div>
       <div class="gCard" data-i="0"><img src="posters/poster-1.png" alt="Safety Poster 1"></div>
       <div class="gCard" data-i="1"><img src="posters/poster-2.png" alt="Safety Poster 2"></div>
       <div class="gCard" data-i="2"><img src="posters/poster-3.jpg" alt="Safety Poster 3"></div>
-      <div class="gCard" data-i="3"><img src="posters/poster-4.jpg" alt="Safety Poster 4"></div>
       <div class="gCard" data-i="4"><img src="posters/poster-5.jpg" alt="Safety Poster 5"></div>
       <div class="gCard" data-i="5"><img src="posters/poster-6.jpg" alt="Safety Poster 6"></div>
       <div class="gCard" data-i="6"><img src="posters/poster-7.jpg" alt="Safety Poster 7"></div>
       <div class="gCard" data-i="7"><img src="posters/poster-8.jpg" alt="Safety Poster 8"></div>
-      <div class="gCard" data-i="8"><img src="posters/poster-9.jpg" alt="Safety Poster 9"></div>
       <div class="gCard" data-i="9"><img src="posters/poster-10.jpg" alt="Safety Poster 10"></div>
       <div class="gCard" data-i="10"><img src="posters/poster-11.png" alt="Safety Poster 11"></div>
       <div class="gCard" data-i="11"><img src="posters/poster-12.png" alt="Safety Poster 12"></div>
@@ -940,7 +934,7 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
         <label class="cfField"><span>Email</span><input type="email" name="email" required maxlength="190" autocomplete="email" placeholder="you@company.com"></label>
       </div>
       <div class="cfRow">
-        <label class="cfField"><span>Phone <em>(optional)</em></span><input type="tel" name="phone" maxlength="30" autocomplete="tel" placeholder="+91 98765 43210"></label>
+        <label class="cfField"><span>Phone <em>(optional)</em></span><input type="tel" name="phone" maxlength="30" autocomplete="tel" placeholder="+91 76666 95058"></label>
         <label class="cfField"><span>Service</span><select name="service"><option value="">Select a service</option><option>Safety Poster</option><option>Quality Poster</option><option>EHS Digital Board</option><option>Sunboard</option><option>Star Flex</option><option>Star Flex with Metal Frame</option><option>Photo Frame Safety Poster</option></select></label>
       </div>
       <label class="cfField"><span>Message</span><textarea name="message" required minlength="10" maxlength="3000" rows="4" placeholder="Tell us about your project or brand."></textarea></label>
@@ -952,15 +946,15 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
     </form>
     <div id="contactCards">
       <a class="ctCard" href="mailto:shreeenter22@gmail.com"><small>Email</small><b>shreeenter22@gmail.com</b></a>
-      <a class="ctCard" href="tel:+919876543210"><small>Call</small><b>+91 98765 43210</b></a>
+      <a class="ctCard" href="tel:+917666695058"><small>Call</small><b>+91 76666 95058</b></a>
       <a class="ctCard" href="https://maps.google.com/?q=27+Gr+Flr+4+J+R+Maisheri+Road+Opp+Dongri+Police+Station+Mumbai+400009" target="_blank" rel="noopener"><small>Office</small><b>27, Gr. Flr, 4, J. R. Maisheri Road, Opp Dongri Police Station, Mumbai 400 009</b></a>
     </div>
   </div>
   <footer id="footerCard" aria-label="Site footer">
     <div class="fGrid footReveal" id="footGrid">
       <div class="fCol"><h4>Site Map</h4><a href="#" data-top>Home</a><a href="#about">About Us</a><a href="#clients">Clients</a><a href="#services">Services</a><a href="#gallery">Design Gallery</a></div>
-      <div class="fCol"><h4>Services</h4><a href="#services">Safety Poster</a><a href="#services">Quality Poster</a><a href="#services">EHS Digital Board</a><a href="#services">Sunboard</a><a href="#services">Star Flex</a><a href="#services">Star Flex with Metal Frame</a><a href="#services">Photo Frame Safety Poster</a></div>
-      <div class="fCol"><h4>Reach Us</h4><a href="mailto:shreeenter22@gmail.com">shreeenter22@gmail.com</a><a href="tel:+919876543210">+91 98765 43210</a><a href="https://wa.me/919876543210" target="_blank" rel="noopener">WhatsApp</a><a href="https://maps.google.com/?q=27+Gr+Flr+4+J+R+Maisheri+Road+Opp+Dongri+Police+Station+Mumbai+400009" target="_blank" rel="noopener">27, Gr. Flr, 4, J. R. Maisheri Road, Opp Dongri Police Station, Mumbai 400 009</a></div>
+      <div class="fCol"><h4>Services</h4><a href="#services">Safety Poster</a><a href="qualityposter/">Quality Poster</a><a href="#services">EHS Digital Board</a><a href="#services">Sunboard</a><a href="#services">Star Flex</a><a href="#services">Star Flex with Metal Frame</a><a href="#services">Photo Frame Safety Poster</a></div>
+      <div class="fCol"><h4>Reach Us</h4><a href="mailto:shreeenter22@gmail.com">shreeenter22@gmail.com</a><a href="tel:+917666695058">+91 76666 95058</a><a href="https://wa.me/917666695058" target="_blank" rel="noopener">WhatsApp</a><a href="https://maps.google.com/?q=27+Gr+Flr+4+J+R+Maisheri+Road+Opp+Dongri+Police+Station+Mumbai+400009" target="_blank" rel="noopener">27, Gr. Flr, 4, J. R. Maisheri Road, Opp Dongri Police Station, Mumbai 400 009</a></div>
     </div>
     <div class="fBar">
       <div class="fLogo"><i>S</i>Shree Digital</div>
@@ -998,7 +992,7 @@ window.__api={openBook:i=>openBook(BOOKS.find(b=>b.i===i)),closeBook,setMode,BOO
   if(wTrack)wTrack.innerHTML+=wTrack.innerHTML;
   const wCards=wTrack?[...wTrack.querySelectorAll(".wCard")]:[];
   if(svT&&svItems.length){
-    const svOpen=()=>{};
+    const svOpen=()=>{const it=svItems[svFocus];if(it&&it.dataset.page==="qualityposter/")location.href="qualityposter/";};
     svT.addEventListener("pointerenter",e=>{svPY=e.clientY;svPX=e.clientX;});
     svT.addEventListener("pointerdown",e=>{
       if(e.pointerType==="mouse"&&e.button!==0)return;
